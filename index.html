@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZANE FINGLESON v.3 — IRONMAN 70.3 Port Macquarie</title>
+<style>
+:root{--ink:#1a1a1a;--mut:#6a6a6a;--line:#e2ded7;--bg:#faf8f5;--card:#fff;--acc:#b5432a;--key:#1f6f3f;--opt:#8a8a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 90px}
+header.top{background:#14181c;color:#fff;padding:34px 18px 30px;margin-bottom:26px}
+header.top .wrap{padding-bottom:0}
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9fb0bd}
+header.top h1{margin:8px 0 4px;font-size:31px;letter-spacing:-.4px;line-height:1.15}
+header.top h2{margin:0 0 18px;font-size:16px;font-weight:400;color:#c3d0da}
+.facts{display:flex;flex-wrap:wrap;gap:22px;border-top:1px solid #2c343c;padding-top:16px;font-size:13px}
+.facts div span{display:block;color:#8ea0ad;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+h2.sec{font-size:22px;margin:44px 0 6px;letter-spacing:-.2px;border-bottom:2px solid var(--ink);padding-bottom:7px}
+h3{font-size:18px;margin:0} p{margin:0 0 12px}
+.lede{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);padding:18px 20px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:#fff}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#f2efea;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#555}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;background:#f7f4ef;border-top:2px solid var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:#fff;border:1px solid var(--line);padding:16px 18px}
+.box h4{margin:0 0 8px;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:#444}
+ul,ol{margin:0 0 12px;padding-left:20px} li{margin-bottom:6px}
+details.ref{background:#fff;border:1px solid var(--line);margin:10px 0;padding:0}
+details.ref>summary{cursor:pointer;padding:13px 16px;font-weight:700;font-size:15px;list-style:none}
+details.ref>summary::-webkit-details-marker{display:none}
+details.ref>summary:before{content:"▸ ";color:var(--acc)}
+details.ref[open]>summary:before{content:"▾ "}
+details.ref>div.rc{padding:0 16px 16px;border-top:1px solid var(--line)}
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:#f2efea;border:1px solid var(--line);
+border-radius:3px;padding:12px 14px;margin:30px 0 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.nav .fld{display:flex;flex-direction:column;gap:4px;flex:1;min-width:135px}
+.nav label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#666;font-weight:700}
+.nav select{padding:8px 9px;border:1px solid #cfc9c0;background:#fff;font-family:inherit;font-size:13.5px;border-radius:2px}
+.nav button{padding:9px 13px;border:1px solid #cfc9c0;background:#fff;font-family:inherit;
+font-size:13px;cursor:pointer;border-radius:2px;white-space:nowrap}
+.nav button:hover{background:#e8e4dd}
+.month{display:none} .month.on{display:block}
+.monthhead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px;margin:6px 0 16px}
+.monthhead h2{margin:0;font-size:25px}
+.mdates{color:var(--mut);font-size:13px}
+.mfocus{font-size:14px;font-style:italic;color:#4a4a4a;margin-top:4px}
+.pdfbtn{background:#14181c;color:#fff;border:none;padding:10px 15px;font-family:inherit;
+font-size:13px;cursor:pointer;border-radius:2px;white-space:nowrap}
+.pdfbtn:hover{background:#2b333b}
+.pbox{background:#fff;border:1px solid var(--line);border-left:4px solid #14181c;padding:16px 18px;margin:22px 0 18px}
+.ptag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7a7a7a;margin-bottom:9px;font-weight:700}
+.pbox p{margin:0 0 10px} .pbox p:last-child{margin:0}
+.working{border-top:1px dashed var(--line);padding-top:10px;color:#2c5c3c}
+.week{margin:26px 0 34px} .week.hide{display:none}
+.whead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:7px}
+.wdates{color:var(--mut);font-size:13px}
+.wstats span{display:inline-block;margin-left:10px;font-size:11px;letter-spacing:.08em;
+text-transform:uppercase;background:#eceae5;padding:3px 8px;border-radius:2px}
+.wtheme{font-size:15px;font-style:italic;color:#4a4a4a;margin:10px 0 8px}
+.wnote{background:#fdf8ec;border:1px solid #ecdfc0;padding:10px 13px;font-size:13.5px;margin-bottom:14px}
+.noday{display:none;color:var(--mut);font-style:italic;padding:12px 2px;font-size:14px}
+.week.empty .noday{display:block}
+.card{display:flex;background:var(--card);border:1px solid var(--line);margin-bottom:9px}
+.card.done{opacity:.55} .card.hide{display:none}
+.cbar{width:5px;flex:0 0 5px}
+.cbody{padding:13px 15px;flex:1;min-width:0}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.disc{font-size:11px;font-weight:700;letter-spacing:.11em}
+.date{font-size:12px;color:var(--mut);margin-left:9px}
+.badge{font-size:9.5px;letter-spacing:.11em;padding:2px 7px;margin-left:9px;border-radius:2px;font-weight:700;vertical-align:1px}
+.badge.key{background:var(--key);color:#fff} .badge.opt{background:#eceae5;color:var(--opt)}
+.tickwrap{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mut);cursor:pointer;white-space:nowrap}
+.tickwrap input{width:16px;height:16px;cursor:pointer}
+.cbody h4{margin:6px 0 2px;font-size:16.5px}
+.meta{font-size:12px;color:var(--mut);margin-bottom:8px}
+.details{font-size:14px;line-height:1.6}
+.notes{width:100%;margin-top:9px;border:1px solid var(--line);padding:7px 9px;font-family:inherit;
+font-size:13px;resize:vertical;background:#fcfbf9}
+/* review */
+.review{background:#fff;border:2px solid #14181c;padding:20px 22px;margin:34px 0 10px}
+.review h3{margin:0 0 8px;font-size:19px}
+.rvintro{font-size:14px;color:#4a4a4a}
+.hrsrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#f7f4ef;
+padding:11px 13px;margin:14px 0 16px;font-size:13.5px;font-weight:700}
+.hrl{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#555}
+.hrl input{width:56px;padding:5px 6px;border:1px solid var(--line);font-family:inherit;font-size:13px}
+.rvrow{margin-bottom:13px}
+.rvrow label{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;
+color:#555;font-weight:700;margin-bottom:4px}
+.rvrow textarea,.rvrow select{width:100%;border:1px solid var(--line);padding:8px 10px;
+font-family:inherit;font-size:13.5px;resize:vertical;background:#fcfbf9}
+.tracker{position:sticky;bottom:0;z-index:50;background:#14181c;color:#fff;padding:11px 18px;
+display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px}
+.bar{flex:1;min-width:110px;height:7px;background:#333c45;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:#4fa06a;width:0%}
+.tracker button{background:#2b333b;color:#fff;border:1px solid #3d4650;padding:6px 12px;
+font-size:12px;cursor:pointer;font-family:inherit;border-radius:2px}
+.tracker button:hover{background:#3a444e}
+.saved{color:#7fd6a0;font-size:11.5px}
+footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr} header.top h1{font-size:24px}
+.nav .fld{min-width:100%} .monthhead{flex-direction:column}}
+@media print{
+  .nav,.tracker,.tickwrap,.pdfbtn{display:none!important}
+  body{background:#fff;font-size:12px}
+  .card,.review,.week{page-break-inside:avoid}
+  .month{display:block!important} .week.hide,.card.hide{display:block!important}
+  .notes,.rvrow textarea,.hrl input{border:1px solid #bbb;background:#fff}
+  details.ref{page-break-inside:avoid} details.ref>div.rc{display:block!important}
+  body[data-print] .doc-intro{display:none!important}
+  body[data-print="1"] #m2,body[data-print="1"] #m3{display:none!important}
+  body[data-print="2"] #m1,body[data-print="2"] #m3{display:none!important}
+  body[data-print="3"] #m1,body[data-print="3"] #m2{display:none!important}
+}
+</style></head><body>
+
+<header class="top"><div class="wrap">
+  <div class="kicker">Balance Health Programs &middot; Triathlon Specific</div>
+  <h1>ZANE FINGLESON &mdash; ZF26 v.3</h1>
+  <h2>IRONMAN 70.3 Port Macquarie &mdash; Sunday 18 October 2026</h2>
+  <div class="facts">
+    <div><span>Block dates</span>4 Aug &rarr; 18 Oct 2026</div>
+    <div><span>Duration</span>11 weeks</div>
+    <div><span>Sessions</span>90 (75 KEY)</div>
+    <div><span>Mid-block</span>TCS Sydney Marathon, 30 Aug</div>
+    <div><span>Target</span>5:38 &ndash; 5:45 (5:30 stretch)</div>
+  </div>
+</div></header>
+
+<div class="wrap">
+<div class="doc-intro">
+
+<h2 class="sec">Opening Analysis &mdash; Where The 54 Minutes Actually Is</h2>
+
+<div class="lede">
+<p><b>The headline.</b> Your split sketch is right about the total and wrong about almost every line in it. The swim needs no improvement at all &mdash; it is already done. The run target is roughly nine minutes too fast. And the two legs you didn't list, T1 and T2, are worth more than the entire swim leg combined.</p>
+<p style="margin:0"><b>The honest target is 5:38&ndash;5:45 &mdash; call it 5:40. 5:30 is a genuine stretch that requires the bike to respond unusually well.</b> It is not fantasy, and the Week 9 simulation will tell us which one we're racing. But 5:30 is the ceiling, not the plan.</p>
+</div>
+
+<h3 style="margin-top:26px">The baseline is softer than you thought</h3>
+<p>IRONMAN 70.3 New Zealand, Taup&#333;, 1 March 2025 &mdash; bib 2440, M18&ndash;24, 445th overall, 40th in division.</p>
+<table>
+<tr><th>Leg</th><th>Taup&#333; 2025</th><th>Pace</th><th>Your sketch</th><th>My target</th><th>Gain</th></tr>
+<tr><td>Swim 1.9km</td><td class="n">41:32</td><td class="n">2:11/100m</td><td class="n">42:00</td><td class="n">42:00</td><td class="n">&minus;0:28</td></tr>
+<tr><td>T1</td><td class="n">10:29</td><td></td><td class="n">4:00</td><td class="n">4:30</td><td class="n">5:59</td></tr>
+<tr><td>Bike 90km</td><td class="n">3:17:13</td><td class="n">27.4 km/h</td><td class="n">3:00:00</td><td class="n">3:02:00</td><td class="n">15:13</td></tr>
+<tr><td>T2</td><td class="n">5:54</td><td></td><td class="n">3:00</td><td class="n">2:30</td><td class="n">3:24</td></tr>
+<tr><td>Run 21.1km</td><td class="n">2:10:20</td><td class="n">6:11/km</td><td class="n">1:41:00</td><td class="n">1:50:00</td><td class="n">20:20</td></tr>
+<tr class="tot"><td>Total</td><td class="n">6:25:29</td><td></td><td class="n">5:30:00</td><td class="n">5:41:00</td><td class="n">44:29</td></tr>
+</table>
+
+<p><b>And the 6:25 isn't even a fitness marker.</b> Bib 2439 is Jaden Fingleson &mdash; swim within one second, bike within one second, run identical to the second, finish two seconds apart. They rode and ran that entire race together. Whatever Zane was capable of in March 2025, that result doesn't show it.</p>
+
+<div class="grid2">
+<div class="box"><h4>1. The swim is already finished</h4>
+<p style="margin:0">He swam <b>2:11/100m in a wetsuit</b> at Taup&#333;. His current pool pace of 2:20/100m converts to almost exactly that &mdash; the standard 8&ndash;9 sec/100m wetsuit benefit. Two numbers seventeen months apart, agreeing. <b>42:00 is banked without a single hard swim session.</b> Chasing 2:00/100m would take fifteen weeks of squad swimming to earn three minutes. It is the worst-value training available to him.</p></div>
+<div class="box"><h4>2. Transitions are the cheapest minutes in the sport</h4>
+<p style="margin:0">T1 10:29 and T2 5:54 &mdash; <b>16:23 standing still</b>. At the same race, over the same long swim-exit run, the podium went 3:19/1:50, 3:23/1:35, 3:03/1:43. Even being generous, that is <b>nine to ten free minutes</b>, available for two Saturday afternoons of practice. More than the swim could ever return.</p></div>
+<div class="box"><h4>3. The bike is the whole plan</h4>
+<p style="margin:0">27.4 &rarr; 30 km/h is the single largest genuine training gain on the table, and it is doubly valuable: it buys 15 minutes directly, and it is the <b>only thing standing between him and running the half-marathon he is already capable of</b>. Every session in this block is arranged around it.</p></div>
+<div class="box"><h4>4. The run target is nine minutes optimistic</h4>
+<p style="margin:0">A 3:38:45 marathon converts to an <b>open half of about 1:43:30</b>. Off a 90km bike, expect 5&ndash;10% slower &mdash; <b>1:49 to 1:54</b>. Your 1:41 needs an open half near 1:32, implying a marathon around 3:18. He ran 3:38, five weeks ago, evenly. <b>Target 1:50, stretch 1:46.</b></p></div>
+</div>
+
+<h3 style="margin-top:26px">What the 3:00 bike split actually asks for</h3>
+<p>He has no outdoor power meter and doesn't enjoy training to power &mdash; fine. But the Kickr gives us a number, and the number matters. Port Macquarie is <b>rolling with real pinches</b>: two laps south to Lake Cathie, <b>Matthew Flinders Drive twice</b>, gradients touching 18%. That is not a course where 30 km/h falls out of the sky.</p>
+<p>For 75kg on a fitted Caledonia with clip-ons, 30 km/h on that terrain implies roughly <b>210&ndash;225W normalised</b>, which means an FTP around <b>255&ndash;270W</b> ridden at 80&ndash;85%. In effort terms that is <b>70&ndash;73% on your scale, RPE 6&ndash;7, comfortably conversational for the first hour</b>. If he can't talk in short sentences at 20km, he's over-riding it and the run is already gone.</p>
+<p style="margin:0"><b>Does that leave enough for the run?</b> Yes &mdash; but only at that effort. At 78%+ he'll ride 2:55 and run 2:00. The 3:02/1:50 combination beats the 2:55/2:00 combination by seven minutes. <b>The bike is not where you spend courage.</b></p>
+
+<h3 style="margin-top:26px">The four things that matter over eleven weeks</h3>
+<ol>
+<li><b>Make the bike cheap.</b> Not just faster &mdash; cheaper. He needs to arrive at T2 with his existing run intact. This is the organising principle of the entire program.</li>
+<li><b>Take the ten free minutes in transition.</b> Two practice sessions. Highest return-per-hour in the plan by a wide margin.</li>
+<li><b>Protect the run he already owns.</b> He doesn't need to get faster at running &mdash; he needs to not lose it, to the marathon, to overtraining, or to a bike leg ridden with his ego.</li>
+<li><b>Keep the swim at maintenance and spend nothing there.</b> Two sessions a week, technique and sighting only, never more than 2km.</li>
+</ol>
+
+<h2 class="sec">The Sydney Marathon &mdash; Straight Answers</h2>
+<div class="grid2">
+<div class="box"><h4>Is it a meaningful risk?</h4>
+<p style="margin:0"><b>No &mdash; at 5:50/km it isn't.</b> That is 10&ndash;15% slower than his marathon pace, roughly 60&ndash;65% effort. He is 21 and has committed to staying with his friend start to finish. That combination turns a marathon into a very long easy long run. <b>If the pace were 5:10/km my answer would be the opposite</b> &mdash; that costs two weeks and I'd tell you to skip it.</p></div>
+<div class="box"><h4>The hard number</h4>
+<p style="margin:0"><b>Pace ceiling 5:50/km. Absolute floor 5:40/km.</b> Not once below it &mdash; not on a downhill, not at 35km when he feels good. Sydney is hillier than Gold Coast and the <b>descents</b> do the damage, not the climbs. Run them softly with short strides.</p></div>
+<div class="box"><h4>What the week after looks like</h4>
+<p style="margin:0"><b>No running until Saturday, and that one is optional.</b> Swimming returns Wednesday as pure blood flow. The bike returns Thursday at high cadence, because cycling costs marathon legs almost nothing while running costs them everything. Sunday is a 90-minute easy ride. <b>About 3.5 hours for the whole week.</b></p></div>
+<div class="box"><h4>How much of the seven weeks is real?</h4>
+<p style="margin:0"><b>Six of the seven.</b> Week 5 absorbs; Weeks 6&ndash;9 build genuinely; Week 10 sharpens; Week 11 races. At 45 years old I'd say four and a half usable weeks. At 21, off a 5:50/km effort, six is right. <b>His age is the single most helpful fact in this file.</b></p></div>
+</div>
+<p style="margin-top:14px"><b>Without the marathon,</b> the plan gains roughly one extra genuine build week and I'd move the target to a firm 5:32&ndash;5:36. That is the honest cost: <b>about four to six minutes on race day.</b> He should run it.</p>
+
+<h2 class="sec">Reference &mdash; Open As Needed</h2>
+
+<details class="ref"><summary>Intensity Guide &amp; Prescription Notes</summary><div class="rc">
+<p>Same scale as your marathon blocks. Your absolute best all-out 10km effort equals <b>100%</b>. Heart rates are estimates off a 155bpm steady run &mdash; we refine them from real data in the first fortnight.</p>
+<table>
+<tr><th>%</th><th>RPE</th><th>Feel</th><th>Run HR</th><th>Bike HR</th><th>Used for</th></tr>
+<tr><td class="n">50%</td><td class="n">2</td><td>Very easy, full sentences</td><td class="n">&lt;130</td><td class="n">&lt;122</td><td>Recovery, warm-ups</td></tr>
+<tr><td class="n">60%</td><td class="n">3&ndash;4</td><td>Controlled, all-day</td><td class="n">135&ndash;148</td><td class="n">128&ndash;140</td><td>Long rides, easy runs</td></tr>
+<tr><td class="n">70%</td><td class="n">6&ndash;7</td><td>Purposeful, boring, sustainable</td><td class="n">150&ndash;160</td><td class="n">142&ndash;152</td><td><b>&frac12; IM race effort</b></td></tr>
+<tr><td class="n">80%</td><td class="n">8</td><td>Strong, repeatable, not a flogging</td><td class="n">162&ndash;172</td><td class="n">155&ndash;165</td><td>1km repeats, threshold</td></tr>
+<tr><td class="n">90%</td><td class="n">9</td><td>Hard. Short only.</td><td class="n">175+</td><td class="n">168+</td><td>1-minute efforts</td></tr>
+</table>
+<div class="grid2">
+<div class="box"><h4>BP Prescription Notes</h4><ul style="margin:0">
+<li><b>~</b> = about / approximate</li><li><b>%</b> = effort relative to max 10km effort</li>
+<li><b>CAD</b> = cadence &middot; <b>HR</b> = heart rate</li>
+<li><b>KEY</b> = non-negotiable. Move work around it.</li>
+<li><b>OPTIONAL</b> = do it if the week allows. Drop it first, guilt-free.</li>
+<li><b>PRIORITY ONE</b> = if only one session happens that week, it's this.</li></ul></div>
+<div class="box"><h4>Top Six Technique Considerations</h4><ol style="margin:0">
+<li><b>Run tall</b> &mdash; hips high, shoulders back and down.</li>
+<li><b>Baby steps</b> &mdash; shorter strides. Don't reach, don't brake.</li>
+<li><b>Land under hips</b> &mdash; ask yourself mid-run.</li>
+<li><b>Quiet feet</b> &mdash; you should barely hear the strike.</li>
+<li><b>On the bars, head up</b> &mdash; eyes forward, not at the wheel.</li>
+<li><b>Nasal breathing</b> &mdash; keeps easy sessions honest.</li></ol></div>
+</div></div></details>
+
+<details class="ref"><summary>Swim Plan &mdash; Maintenance, Not Improvement</summary><div class="rc">
+<div class="lede" style="border-left-color:#2f7fb5"><p style="margin:0">This is where I deviate hardest from your reference blocks. Brad's Husky swim sets are <b>endurance sets for a competent swimmer</b> &mdash; 2,500m straight, 1km paddles, 1km fins. Zane doesn't need that. He needs to hold 2:20/100m, sight well, and get out with fresh shoulders. <b>Every metre beyond that is stolen from the bike.</b></p></div>
+<div class="grid2">
+<div class="box"><h4>Frequency &amp; volume</h4><ul style="margin:0">
+<li><b>2 pool swims/week</b> &mdash; Monday KEY, Saturday OPTIONAL</li>
+<li><b>Never more than 2,000m.</b> He asked for a ceiling; it's the right one</li>
+<li>40 minutes maximum. 50m pool &mdash; fewer walls means his pace reads honestly</li>
+<li>In a bad week the Saturday swim is the <b>first thing to go</b></li></ul></div>
+<div class="box"><h4>Technique focus, in priority order</h4><ol style="margin:0">
+<li><b>Exhale fully underwater</b> &mdash; most common cause of a rushed stroke</li>
+<li><b>Long front arm, patient catch</b></li>
+<li><b>Two-beat kick</b> &mdash; save the legs entirely for the bike</li>
+<li><b>Sighting every 6&ndash;8 strokes</b> &mdash; worth 2&ndash;4 minutes on the day</li></ol></div>
+<div class="box"><h4>Drill rotation</h4><ul style="margin:0">
+<li><b>Catch-up</b> &mdash; front-arm patience</li><li><b>Fist swim</b> &mdash; forearm as the paddle</li>
+<li><b>Single-arm</b> &mdash; body roll and breathing timing</li><li><b>6-1-6</b> &mdash; body position</li>
+<li><b>Kickboard</b> &mdash; Brad's rule and it stays: swim legs or they cramp on the bike</li>
+<li><b>Polo swim</b> &mdash; sighting practice disguised as a drill</li></ul></div>
+<div class="box"><h4>Open water &mdash; three is enough</h4>
+<p>Manly&ndash;Shelly return, wetsuit on, race kit underneath.</p><ul style="margin:0">
+<li><b>Wk 3 (22 Aug)</b> OPTIONAL &mdash; first wetsuit swim, check shoulder restriction</li>
+<li><b>Wk 7 (19 Sep)</b> KEY &mdash; hard 200m start then settle, full sighting rehearsal</li>
+<li><b>Wk 9 (3 Oct)</b> KEY &mdash; dress rehearsal, timed. Last chance to fix anything</li>
+<li><b>Wk 10 (10 Oct)</b> &mdash; easy 25 min alongside transition practice</li></ul></div>
+</div></div></details>
+
+<details class="ref"><summary>Bricks, Transitions, Gym, Mobility &amp; Sauna</summary><div class="rc">
+<div class="grid2">
+<div class="box"><h4>Run-offs &mdash; little and often</h4>
+<p style="margin:0">Brad's convention carried straight over: <b>a short run off nearly every ergo session</b>. Ten to fifteen minutes, easy, short strides. They cost almost nothing and train the one thing that breaks on race day &mdash; the first two kilometres out of T2. <b>Eight of these</b> across the block.</p></div>
+<div class="box"><h4>Major bricks &mdash; six</h4><ul style="margin:0">
+<li><b>W3</b> 2:30 + 15 min. First one.</li><li><b>W6</b> 2:30 + 20 min.</li>
+<li><b>W7</b> 3:00 + 30 min.</li><li><b>W8</b> 3:00 + 40 min. Full race rehearsal.</li>
+<li><b>W9</b> 60km + 8km. <b>The benchmark.</b></li><li><b>W10</b> 2:00 + 20 min at race pace.</li></ul></div>
+<div class="box"><h4>Transition practice &mdash; two sessions</h4>
+<p style="margin:0"><b>W6 (12 Sep)</b> and <b>W10 (10 Oct)</b>, driveway, timed, 6 reps each of T1 and T2. Targets: <b>T1 under 4:30, T2 under 2:30.</b><br><br>Sequence that matters: <b>helmet on and buckled before touching the bike</b> (penalty otherwise), wetsuit stripped to the waist while running, shoes pre-clipped only if he's practised it &mdash; and if he hasn't, <b>don't start on race day.</b></p></div>
+<div class="box"><h4>Gym &mdash; 2x/week</h4>
+<p><b>Monday</b> (after the swim) and <b>Thursday</b> (after the bike). Never before a KEY session.</p>
+<p style="margin:0"><b>Shift toward race day:</b> normal through W8. <b>W9</b> &mdash; leg volume halved Thursday. <b>W10</b> &mdash; legs to a third, both OPTIONAL. <b>W11</b> &mdash; none.</p></div>
+<div class="box"><h4>Mobility &mdash; 3x/week</h4>
+<p><b>Tue &amp; Thu, 10 min post-ride:</b> couch stretch 2&times;60s/side &middot; 90/90 hip 60s/side &middot; thoracic open-book &times;10/side &middot; calf and soleus 60s/side.</p>
+<p style="margin:0"><b>Sunday, 15 min post-long-day:</b> the above plus gentle hamstring 45s/side (<b>right side gently</b>) &middot; glute figure-4 60s/side &middot; <b>plantar fascia ball roll 90s per foot</b> &mdash; that one is for the numbness.</p></div>
+<div class="box"><h4>Sauna &mdash; and why I moved it</h4>
+<p>You asked for 2x/week on gym days all block. Heat adaptation decays within one to two weeks of stopping, so August sauna produces nothing that survives to 18 October.</p>
+<p style="margin:0"><b>Instead:</b> optional recovery use W1&ndash;7. Then a <b>concentrated heat block W8&ndash;11</b>, 2x/week, KEY, <b>immediately after the gym</b>. Build 20 &rarr; 25 &rarr; 30 min. Last one Monday of race week. <b>Honestly, it's a modest gain</b> &mdash; Port Macquarie averages ~22&deg;C and he finishes before the warmest part of the day. Nice-to-have, not a pillar.</p></div>
+</div></div></details>
+
+<details class="ref"><summary>Benchmark Tests &amp; Adjustment Rules</summary><div class="rc">
+<table>
+<tr><th>When</th><th>Test</th><th>What good looks like</th></tr>
+<tr><td class="n">Wk 1 &middot; Tue 4 Aug</td><td><b>Ergo 20-min time trial.</b> 15 min build, 20 min TT, 10 min down.</td><td>Establishes the baseline. No target &mdash; just an honest number.</td></tr>
+<tr><td class="n">Wk 1 &middot; Thu 6 Aug</td><td><b>400m swim time trial</b> after a 400m warm-up.</td><td><b>Under 9:20</b> confirms 2:20/100m and the 42:00 split. Slower and we add a third swim.</td></tr>
+<tr><td class="n">Wk 7 &middot; Tue 15 Sep</td><td><b>Ergo retest</b> &mdash; identical protocol.</td><td><b>+8%</b> &rarr; 5:30 live. <b>+4&ndash;8%</b> &rarr; 5:38&ndash;5:45. <b>Under +4%</b> &rarr; revise the target immediately.</td></tr>
+<tr><td class="n">Wk 9 &middot; Sat 3 Oct</td><td><b>Open water TT</b> &mdash; Manly&ndash;Shelly return, wetsuit, timed.</td><td>Within 10 sec/100m of pool pace means sighting is solid.</td></tr>
+<tr class="tot"><td class="n">Wk 9 &middot; Sun 4 Oct</td><td><b>RACE SIMULATION.</b> 60km at race effort, then 8km run.</td><td><b>60km under 2:00 + 8km at 5:10/km controlled = 5:30 is live.</b></td></tr>
+</table>
+<div class="grid2">
+<div class="box"><h4>When a session is missed</h4>
+<p><b>Never make it up.</b> Move on to the next as written. A missed session costs almost nothing; two crammed into one day costs a week.</p>
+<p style="margin:0"><b>Priority order:</b> 1. Sunday long day &nbsp;2. Tuesday bike &nbsp;3. Wednesday run &nbsp;4. Thursday bike &nbsp;5. Monday swim &nbsp;6. Gym &nbsp;7. Saturday optional</p></div>
+<div class="box"><h4>When work eats the week</h4><ul style="margin:0">
+<li><b>Three sessions available:</b> Sunday + Tuesday bike + Wednesday run.</li>
+<li><b>Two:</b> Sunday + Tuesday bike.</li><li><b>One:</b> the Sunday long day. Always.</li>
+<li><b>Zero:</b> take the week. Resume the next one <b>as written</b> &mdash; don't compress, don't double up. One lost week in eleven is worth about ninety seconds on race day. Panicking about it is worth five minutes.</li></ul></div>
+<div class="box"><h4>When he's overly fatigued</h4>
+<p>Three markers. <b>Two or more = act.</b></p><ul>
+<li>Resting HR up 7+ bpm for two mornings</li><li>Under 6 hours sleep two nights running</li>
+<li>Legs still heavy 48 hours after the last hard session</li></ul>
+<p style="margin:0"><b>The action:</b> convert the next KEY session to <b>half the duration at 50%</b>. Not a rest day &mdash; a genuinely easy one. Still two markers three days later? Take the ZIP day and tell me.</p></div>
+<div class="box"><h4>Illness, and the feet</h4>
+<p><b>Neck-up rule.</b> Above the neck &mdash; train easy, halve it. Below the neck or a fever &mdash; <b>nothing</b> until 24 hours clear, then three easy days before a KEY session.</p>
+<p style="margin:0"><b>The feet:</b> numbness that settles as the block progresses is expected. <b>Numbness on the bike is different.</b> If it appears on the long rides, don't change training &mdash; check shoe fit and cleat position first.</p></div>
+</div></div></details>
+
+<details class="ref"><summary>Race Day Execution Plan &mdash; Sunday 18 October</summary><div class="rc">
+<div class="lede"><p style="margin:0"><b>The plan in one line:</b> give away two minutes on the bike to gain nine on the run. Everything below serves that.</p></div>
+<div class="grid2">
+<div class="box"><h4>Before the start</h4><ul style="margin:0">
+<li><b>Wake 3 hours before</b> your wave.</li>
+<li><b>Breakfast: 100&ndash;120g carbohydrate</b> &mdash; oats, toast, banana, Maurten drink. Nothing unfamiliar.</li>
+<li>Sip 500ml with electrolytes over two hours. Stop 30 min before.</li>
+<li>Wetsuit on early. 5 min easy swim warm-up if the water's open.</li></ul></div>
+<div class="box"><h4>Swim &mdash; target 42:00</h4><ul style="margin:0">
+<li><b>Start controlled.</b> First 200m deliberately steady &mdash; don't chase feet.</li>
+<li>All-day rhythm by 300m.</li>
+<li><b>Sight every 6&ndash;8 strokes.</b> A poorly-sighted swim costs 2&ndash;4 min.</li>
+<li>Two-beat kick. <b>Save the legs entirely.</b></li>
+<li>Last 100m: kick a little to wake the legs before standing.</li></ul></div>
+<div class="box"><h4>T1 &mdash; target 4:30</h4><ul style="margin:0">
+<li>Goggles and cap off in hand while running.</li>
+<li><b>Wetsuit to the waist before you reach the bag.</b></li>
+<li><b>Helmet on and buckled before touching the bike.</b></li>
+<li>Run the bike out. Mount calmly past the line.</li></ul></div>
+<div class="box"><h4>Bike &mdash; target 3:02</h4><ul style="margin:0">
+<li><b>First 15 minutes deliberately easy.</b> HR under 140. Everyone around you will go too hard.</li>
+<li>Then <b>70&ndash;73%, HR 142&ndash;152, RPE 6&ndash;7</b>. Short sentences possible at 20km.</li>
+<li><b>Matthew Flinders Drive, both laps:</b> sit up, spin, let people go. It touches 18%. <b>Lose 20 seconds, save five minutes of running.</b></li>
+<li>Aero everywhere else. Head up.</li>
+<li><b>Last 15 min:</b> ease 5%, lift cadence, drink 200ml water.</li></ul></div>
+<div class="box"><h4>Bike nutrition</h4><ul style="margin:0">
+<li><b>70&ndash;90g carbohydrate per hour.</b> Proven tolerance &mdash; no stomach issues at Taup&#333;.</li>
+<li>Maurten 320 one cage, GoFar the other. <b>Swap for water at both aid stations.</b></li>
+<li>Gel at <b>45 min, 1:30, 2:15</b>. Watch alert &mdash; don't rely on memory.</li>
+<li>600&ndash;750ml fluid per hour depending on temperature.</li></ul></div>
+<div class="box"><h4>T2 &amp; Run &mdash; 2:30 and 1:50</h4><ul style="margin:0">
+<li><b>First 2km at 5:15/km MAXIMUM</b>, regardless of how good it feels. It will feel good.</li>
+<li>Settle to <b>5:10&ndash;5:15/km</b>. Two laps &mdash; run the first like someone sensible is watching.</li>
+<li><b>From 12km:</b> if the legs are there, push. Negative split the run &mdash; Brad's rule and the right one.</li>
+<li>Gel at <b>5km and 13km</b>. Water or coke every station. <b>Ice in the cap and down the suit</b> from the first one.</li>
+<li>Quiet feet. Tall posture. The last 5km is a form problem, not a fitness one.</li></ul></div>
+</div></div></details>
+
+</div><!-- /doc-intro -->
+
+<div class="nav" id="nav">
+  <div class="fld"><label for="selMonth">Month</label>
+    <select id="selMonth"><option value="1">Month 1 — August (Mon 3 – Sun 30 August)</option><option value="2">Month 2 — September (Mon 31 Aug – Sun 27 September)</option><option value="3">Month 3 — October (Mon 28 Sep – Sun 18 October)</option></select></div>
+  <div class="fld"><label for="selWeek">Week</label>
+    <select id="selWeek"><option value="all">All weeks this month</option><option value="1" data-month="1">Week 1 &mdash; Mon 3 – Sun 9 August</option><option value="2" data-month="1">Week 2 &mdash; Mon 10 – Sun 16 August</option><option value="3" data-month="1">Week 3 &mdash; Mon 17 – Sun 23 August</option><option value="4" data-month="1">Week 4 &mdash; Mon 24 – Sun 30 August</option><option value="5" data-month="2">Week 5 &mdash; Mon 31 Aug – Sun 6 September</option><option value="6" data-month="2">Week 6 &mdash; Mon 7 – Sun 13 September</option><option value="7" data-month="2">Week 7 &mdash; Mon 14 – Sun 20 September</option><option value="8" data-month="2">Week 8 &mdash; Mon 21 – Sun 27 September</option><option value="9" data-month="3">Week 9 &mdash; Mon 28 Sep – Sun 4 October</option><option value="10" data-month="3">Week 10 &mdash; Mon 5 – Sun 11 October</option><option value="11" data-month="3">Week 11 &mdash; Mon 12 – Sun 18 October</option></select></div>
+  <div class="fld"><label for="selDay">Day</label>
+    <select id="selDay"><option value="all">All days</option><option value="MON">MON</option><option value="TUE">TUE</option><option value="WED">WED</option><option value="THU">THU</option><option value="FRI">FRI</option><option value="SAT">SAT</option><option value="SUN">SUN</option></select></div>
+  <div class="fld" style="flex:0 0 auto"><label>&nbsp;</label>
+    <button id="btnToday">Jump to today</button></div>
+</div>
+
+
+  <div class="month" id="m1" data-month="1">
+    <div class="monthhead">
+      <div><h2>Month 1 — August</h2>
+        <div class="mdates">Mon 3 – Sun 30 August &middot; Weeks 1&ndash;4</div>
+        <div class="mfocus">Rebuild the bike from zero, hold the run, run Sydney cheaply.</div></div>
+      <button class="pdfbtn" data-m="1">Save PDF &mdash; Month 1</button>
+    </div>
+    
+  <div class="pbox">
+    <div class="ptag">Phase 1 — Rebuild &middot; Weeks 1&ndash;3 &middot; 3 Aug – 23 Aug</div>
+    <p><b>What this block is trying to achieve:</b> Bring the bike back from zero and re-open the swim, without touching the run fitness he already owns.</p>
+    <p>He has run a 3:38 marathon three weeks ago and ridden almost nothing. The engine is there; the bike-specific chassis is not. These three weeks are about tolerance — sitting on a bike again, holding aero, getting the swim moving. There is deliberately no hard work here. The one hard number we collect is the Week 1 ergo baseline.</p>
+    <p class="working"><b>How you'll know it's working:</b> Week 3's 2:30 ride finishes without his lower back complaining, and the 15-minute run off it feels like running rather than survival. Swim baseline confirms 2:20/100m or better.</p>
+  </div>
+    <section class="week" id="wk1" data-week="1">
+      <div class="whead">
+        <div><h3>Week 1</h3><div class="wdates">Mon 3 – Sun 9 August</div></div>
+        <div class="wstats"><span>6.4 hrs</span><span>6 KEY</span></div>
+      </div>
+      <div class="wtheme">Baseline week — collect the numbers, restart the bike</div>
+      <div class="wnote"><b>Coach note:</b> Short week: we start Tuesday 4th. Two benchmark tests this week. Both matter more than any session in it.</div>
+      <div class="cards">
+  <div class="card" data-day="TUE" data-week="1">
+    <div class="cbar" style="background:#a8871f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#a8871f">TEST</span>
+          <span class="date">Tue 4 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w1-0"><span>Done</span></label>
+      </div>
+      <h4>Ergo Baseline Test</h4>
+      <div class="meta">50 min &middot; Benchmark</div>
+      <div class="details"><b>15 min</b> easy build @ 50&ndash;60%.<br><b>20 min TIME TRIAL</b> &mdash; the strongest <i>even</i> effort you can hold for the full twenty. Do not start too hard; the first five minutes should feel like you've left something.<br><b>10 min</b> easy spin down.<br><b>Record average power and average HR.</b> Text them through.<br><br><b>Purpose:</b> this single number is the reference point for the whole block. We retest it in Week 7 and it decides whether 5:30 stays on the table.</div>
+      <textarea class="notes" data-sid="w1-0" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="TUE" data-week="1">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Tue 4 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w1-1"><span>Done</span></label>
+      </div>
+      <h4>Gym — Session 1</h4>
+      <div class="meta">45 min &middot; Strength</div>
+      <div class="details">Your own program. Straight after the ergo, not before it.<br><br><b>Purpose:</b> gym never precedes a KEY bike or run session in this plan. It always follows.</div>
+      <textarea class="notes" data-sid="w1-1" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="WED" data-week="1">
+    <div class="cbar" style="background:#4a8a4f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#4a8a4f">RUN</span>
+          <span class="date">Wed 5 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w1-2"><span>Done</span></label>
+      </div>
+      <h4>Easy Re-Opener</h4>
+      <div class="meta">45 min &middot; IM</div>
+      <div class="details"><b>45 min easy @ 60%</b>, flat to rolling.<br>Nasal breathing for the first 25 minutes &mdash; tape up if it helps.<br><br><b>Purpose:</b> re-open the running week without spending anything. You are four weeks off a marathon; there is nothing to prove here.</div>
+      <textarea class="notes" data-sid="w1-2" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="1">
+    <div class="cbar" style="background:#a8871f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#a8871f">TEST</span>
+          <span class="date">Thu 6 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w1-3"><span>Done</span></label>
+      </div>
+      <h4>Swim Baseline — 400m Time Trial</h4>
+      <div class="meta">40 min &middot; Benchmark</div>
+      <div class="details"><b>400m</b> easy warm-up.<br><b>400m TIME TRIAL</b> &mdash; steady, strong, controlled. Not a sprint. <b>Record the time and text it.</b><br><b>6 x 50</b> catch-up drill, 20 sec rest.<br><b>200</b> easy.<br><i>~1,400m &mdash; 50m pool.</i><br><br><b>Purpose:</b> confirms the 2:20/100m assumption. You swam 2:11/100m in a wetsuit at Taup&#333;; this test tells us whether that still holds. Everything in the swim plan hangs off this one number.</div>
+      <textarea class="notes" data-sid="w1-3" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="1">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Thu 6 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w1-4"><span>Done</span></label>
+      </div>
+      <h4>Gym — Session 2</h4>
+      <div class="meta">45 min &middot; Strength</div>
+      <div class="details">Your own program, after the swim.</div>
+      <textarea class="notes" data-sid="w1-4" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="FRI" data-week="1">
+    <div class="cbar" style="background:#9a9a9a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#9a9a9a">ZIP</span>
+          <span class="date">Fri 7 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w1-5"><span>Done</span></label>
+      </div>
+      <h4>ZIP — Zero Training</h4>
+      <div class="meta">—</div>
+      <div class="details">Zero exercise. Compulsory.<br>Brad's rule and it stays. Friday is not a session you can move work into.</div>
+    </div>
+  </div>
+  <div class="card" data-day="SAT" data-week="1">
+    <div class="cbar" style="background:#4a8a4f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#4a8a4f">RUN</span>
+          <span class="date">Sat 8 Aug</span>
+          <span class="badge opt">OPTIONAL</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w1-6"><span>Done</span></label>
+      </div>
+      <h4>Easy Grass Run</h4>
+      <div class="meta">40 min &middot; IM</div>
+      <div class="details"><b>40 min @ 60%</b>, at least half on grass or a footy oval.<br>Finish with a <b>10 min barefoot walk</b> on the grass.<br><br><b>Purpose:</b> foot conditioning. You get sore and numb feet early in a block &mdash; this is the cheapest thing that helps.</div>
+      <textarea class="notes" data-sid="w1-6" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="SUN" data-week="1">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Sun 9 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w1-7"><span>Done</span></label>
+      </div>
+      <h4>Long Ride — Re-Entry</h4>
+      <div class="meta">120 min &middot; IM</div>
+      <div class="details"><b>2 hours @ 60%</b> on your St Ives roads. Duffys, Bobbin Head, whatever rolls.<br>Stay <b>seated on the climbs</b> and spin them. No standing efforts.<br><b>Aero bars for at least 60 of the 120 minutes</b>, broken into chunks.<br>No intervals. None.<br><br><b>Purpose:</b> your first long ride in months. We are re-teaching your body to sit on a bike, not building fitness. <b>PRIORITY ONE &mdash; everything else this week can be missed.</b></div>
+      <textarea class="notes" data-sid="w1-7" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div></div>
+      <div class="noday">No sessions on that day this week.</div>
+    </section>
+    <section class="week" id="wk2" data-week="2">
+      <div class="whead">
+        <div><h3>Week 2</h3><div class="wdates">Mon 10 – Sun 16 August</div></div>
+        <div class="wstats"><span>7.7 hrs</span><span>6 KEY</span></div>
+      </div>
+      <div class="wtheme">Bike restarts properly, one long run banked for Sydney</div>
+      <div class="wnote"><b>Coach note:</b> The Sunday long run is your only marathon-specific session of the whole block. You ran 42.2km five weeks before it — you do not need another.</div>
+      <div class="cards">
+  <div class="card" data-day="MON" data-week="2">
+    <div class="cbar" style="background:#2f7fb5"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#2f7fb5">SWIM</span>
+          <span class="date">Mon 10 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w2-0"><span>Done</span></label>
+      </div>
+      <h4>Technique Reset</h4>
+      <div class="meta">40 min &middot; Technique</div>
+      <div class="details"><b>300</b> easy free.<br><b>8 x 50</b> drill &mdash; alternate catch-up / fist swim, 20 sec rest.<br><b>4 x 200 @ 60%</b> all-day effort, 30 sec rest. Focus: long front arm, <b>exhale fully underwater</b>.<br><b>6 x 50</b> kickboard, 10 sec rest.<br><b>200</b> easy.<br><i>~1,900m</i><br><br><b>Purpose:</b> the kickboard is not filler &mdash; Brad's rule. You need swim legs or they cramp on the bike.</div>
+      <textarea class="notes" data-sid="w2-0" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="MON" data-week="2">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Mon 10 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w2-1"><span>Done</span></label>
+      </div>
+      <h4>Gym — Session 1</h4>
+      <div class="meta">45 min &middot; Strength</div>
+      <div class="details">After the swim.</div>
+      <textarea class="notes" data-sid="w2-1" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="TUE" data-week="2">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Tue 11 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w2-2"><span>Done</span></label>
+      </div>
+      <h4>First Race-Effort Blocks</h4>
+      <div class="meta">60 min &middot; ½ IM</div>
+      <div class="details"><b>10 min</b> build warm-up @ 50&ndash;60%.<br><b>5 x 6 min @ 70%</b> (&frac12; IM effort) &mdash; on the bars, head up &mdash; with <b>2 min</b> easy spin between = 40 min.<br><b>10 min</b> spin down.<br><br><b>Purpose:</b> 70% is your race effort. It should feel purposeful and slightly boring. If it feels hard, it isn't 70%.</div>
+      <textarea class="notes" data-sid="w2-2" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="WED" data-week="2">
+    <div class="cbar" style="background:#4a8a4f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#4a8a4f">RUN</span>
+          <span class="date">Wed 12 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w2-3"><span>Done</span></label>
+      </div>
+      <h4>Controlled Build</h4>
+      <div class="meta">55 min &middot; IM</div>
+      <div class="details"><b>Pre-Run Strength Set x 3.</b><br><b>20 min @ 60%</b><br><b>25 min @ 70%</b><br><b>10 min @ 60%</b><br>Rolling terrain.<br><br><b>Purpose:</b> hold marathon fitness without paying for it.</div>
+      <textarea class="notes" data-sid="w2-3" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="2">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Thu 13 Aug</span>
+          <span class="badge opt">OPTIONAL</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w2-4"><span>Done</span></label>
+      </div>
+      <h4>Short Efforts + Run Off</h4>
+      <div class="meta">55 min &middot; OD</div>
+      <div class="details"><b>8 min</b> warm-up.<br><b>10 x 2 min @ 75&ndash;80%</b> with <b>1 min</b> easy = 30 min.<br><b>10 min</b> heavy-gear press @ CAD 60, on the bars.<br><b>7 min</b> spin down.<br><b>Run off @ 10 min</b> easy &mdash; short strides, land under the hips.<br><br><b>Purpose:</b> the run off is the point. Ten minutes teaches transition legs at almost no cost.</div>
+      <textarea class="notes" data-sid="w2-4" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="2">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Thu 13 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w2-5"><span>Done</span></label>
+      </div>
+      <h4>Gym — Session 2</h4>
+      <div class="meta">45 min &middot; Strength</div>
+      <div class="details">After the bike.</div>
+      <textarea class="notes" data-sid="w2-5" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="FRI" data-week="2">
+    <div class="cbar" style="background:#9a9a9a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#9a9a9a">ZIP</span>
+          <span class="date">Fri 14 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w2-6"><span>Done</span></label>
+      </div>
+      <h4>ZIP — Zero Training</h4>
+      <div class="meta">—</div>
+      <div class="details">Zero exercise. Compulsory.</div>
+    </div>
+  </div>
+  <div class="card" data-day="SAT" data-week="2">
+    <div class="cbar" style="background:#2f7fb5"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#2f7fb5">SWIM</span>
+          <span class="date">Sat 15 Aug</span>
+          <span class="badge opt">OPTIONAL</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w2-7"><span>Done</span></label>
+      </div>
+      <h4>Second Swim — Pool or Ocean</h4>
+      <div class="meta">40 min &middot; IM</div>
+      <div class="details">Pool: <b>300</b> easy, <b>5 x 300 @ 60%</b> with 30 sec rest, <b>200</b> easy. <i>~2,000m</i><br><br>Or: <b>35 min ocean swim</b> at Manly, wetsuit on, easy rhythm.<br><br><b>Purpose:</b> if the week has fallen apart, this is the first thing to go.</div>
+      <textarea class="notes" data-sid="w2-7" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="SUN" data-week="2">
+    <div class="cbar" style="background:#4a8a4f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#4a8a4f">RUN</span>
+          <span class="date">Sun 16 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w2-8"><span>Done</span></label>
+      </div>
+      <h4>Long Run — Sydney Insurance</h4>
+      <div class="meta">120 min &middot; IM</div>
+      <div class="details"><b>Pre-Run Warm-Up Set x 3.</b><br><b>40 min @ 60%</b> &mdash; nasal breathing, tape up.<br><b>60 min @ 65%</b> &mdash; tape off.<br><b>20 min @ 70%</b> &mdash; last 20 must be the strongest, and must hold form.<br><b>Gels every 40 min.</b> Carry water.<br><br><b>Purpose:</b> the only long run you need before Sydney. It confirms marathon durability and costs the bike block nothing. <b>PRIORITY ONE.</b></div>
+      <textarea class="notes" data-sid="w2-8" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div></div>
+      <div class="noday">No sessions on that day this week.</div>
+    </section>
+    <section class="week" id="wk3" data-week="3">
+      <div class="whead">
+        <div><h3>Week 3</h3><div class="wdates">Mon 17 – Sun 23 August</div></div>
+        <div class="wstats"><span>8.6 hrs</span><span>7 KEY</span></div>
+      </div>
+      <div class="wtheme">Biggest pre-marathon bike week — first real brick</div>
+      <div class="wnote"><b>Coach note:</b> This is the largest week before Sydney. If work eats a day, protect Tuesday and Sunday.</div>
+      <div class="cards">
+  <div class="card" data-day="MON" data-week="3">
+    <div class="cbar" style="background:#2f7fb5"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#2f7fb5">SWIM</span>
+          <span class="date">Mon 17 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w3-0"><span>Done</span></label>
+      </div>
+      <h4>Sighting Introduction</h4>
+      <div class="meta">40 min &middot; Technique</div>
+      <div class="details"><b>300</b> easy.<br><b>8 x 50</b> drill &mdash; single-arm / 6-1-6, 20 sec rest.<br><b>3 x 300 @ 60%</b> with <b>polo-swim sighting</b> &mdash; two strokes head up and forward every 25m. 30 sec rest.<br><b>8 x 50</b> kickboard.<br><b>200</b> easy.<br><i>~2,000m</i><br><br><b>Purpose:</b> sighting is worth 2&ndash;4 minutes to you on race day. Raw speed is worth almost none. Start building the neck now.</div>
+      <textarea class="notes" data-sid="w3-0" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="MON" data-week="3">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Mon 17 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w3-1"><span>Done</span></label>
+      </div>
+      <h4>Gym — Session 1</h4>
+      <div class="meta">45 min &middot; Strength</div>
+      <div class="details">After the swim.</div>
+      <textarea class="notes" data-sid="w3-1" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="TUE" data-week="3">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Tue 18 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w3-2"><span>Done</span></label>
+      </div>
+      <h4>Extended Race-Effort Holds</h4>
+      <div class="meta">70 min &middot; ½ IM</div>
+      <div class="details"><b>10 min</b> build.<br><b>4 x 10 min @ 70&ndash;75%</b> on the bars with <b>3 min</b> easy = 52 min.<br><b>8 min</b> spin down.<br><br><b>Purpose:</b> same effort as last week, longer holds. This is how race-effort tolerance is built &mdash; duration, not intensity.</div>
+      <textarea class="notes" data-sid="w3-2" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="WED" data-week="3">
+    <div class="cbar" style="background:#4a8a4f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#4a8a4f">RUN</span>
+          <span class="date">Wed 19 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w3-3"><span>Done</span></label>
+      </div>
+      <h4>Hill Strength</h4>
+      <div class="meta">55 min &middot; IM</div>
+      <div class="details"><b>Pre-Run Strength Set x 3.</b><br><b>10 min</b> warm-up @ 50%.<br><b>35 min hill repeats @ 60%</b> &mdash; 3&ndash;6% gradient, 50&ndash;100m, up and back.<br><b>10 min</b> easy home.<br><br><b>Purpose:</b> this is a leg workout, not a lung workout. Keep it easy. It builds the chassis that holds form at 18km of the half.</div>
+      <textarea class="notes" data-sid="w3-3" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="3">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Thu 20 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w3-4"><span>Done</span></label>
+      </div>
+      <h4>Sharp Efforts + Locked Aero</h4>
+      <div class="meta">60 min &middot; OD</div>
+      <div class="details"><b>8 min</b> warm-up.<br><b>12 x 1 min @ 85%</b> with <b>1 min</b> easy = 24 min.<br><b>15 min @ 70% locked in aero</b> &mdash; no change in effort, cadence or position for the full fifteen.<br><b>8 min</b> spin down.<br><b>Run off @ 12 min</b> easy.<br><br><b>Purpose:</b> the locked-aero block is race rehearsal. Port Macquarie will ask you to hold one position for three hours.</div>
+      <textarea class="notes" data-sid="w3-4" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="3">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Thu 20 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w3-5"><span>Done</span></label>
+      </div>
+      <h4>Gym — Session 2</h4>
+      <div class="meta">45 min &middot; Strength</div>
+      <div class="details">After the bike.</div>
+      <textarea class="notes" data-sid="w3-5" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="FRI" data-week="3">
+    <div class="cbar" style="background:#9a9a9a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#9a9a9a">ZIP</span>
+          <span class="date">Fri 21 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w3-6"><span>Done</span></label>
+      </div>
+      <h4>ZIP — Zero Training</h4>
+      <div class="meta">—</div>
+      <div class="details">Zero exercise. Compulsory.</div>
+    </div>
+  </div>
+  <div class="card" data-day="SAT" data-week="3">
+    <div class="cbar" style="background:#1f6f8a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#1f6f8a">OPEN WATER</span>
+          <span class="date">Sat 22 Aug</span>
+          <span class="badge opt">OPTIONAL</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w3-7"><span>Done</span></label>
+      </div>
+      <h4>Open Water — Manly to Shelly</h4>
+      <div class="meta">35 min &middot; IM</div>
+      <div class="details"><b>35 min</b> ocean swim, <b>wetsuit on</b>, Manly to Shelly and back.<br>Sight every <b>6&ndash;8 strokes</b>. Practise the beach exit &mdash; run up the sand, wetsuit to the waist.<br><br><b>Purpose:</b> first wetsuit swim of the block. Check the shoulders don't restrict.</div>
+      <textarea class="notes" data-sid="w3-7" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="SUN" data-week="3">
+    <div class="cbar" style="background:#8a5aa8"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#8a5aa8">BRICK</span>
+          <span class="date">Sun 23 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w3-8"><span>Done</span></label>
+      </div>
+      <h4>Long Ride + First Run Off</h4>
+      <div class="meta">165 min &middot; ½ IM</div>
+      <div class="details"><b>2:30 on the road @ 60&ndash;65%</b>, aero for at least half.<br>Straight into <b>15 min run off @ 65%</b> &mdash; short strides, quiet feet, <b>do not chase pace</b>.<br><br><b>Purpose:</b> the run off is the session, not the ride. Your legs will feel foreign for the first six minutes. That is the adaptation. <b>PRIORITY ONE.</b></div>
+      <textarea class="notes" data-sid="w3-8" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div></div>
+      <div class="noday">No sessions on that day this week.</div>
+    </section>
+  <div class="pbox">
+    <div class="ptag">Phase 2 — Sydney & Absorb &middot; Weeks 4&ndash;5 &middot; 24 Aug – 6 Sep</div>
+    <p><b>What this block is trying to achieve:</b> Run the marathon cheaply and be training properly again within five days.</p>
+    <p>Week 4 is a light week with a shakeout, not a taper — he is not racing. Week 5 has no running until Saturday and brings the bike back first, because cycling costs marathon legs almost nothing while running costs them everything. Swimming returns on the Wednesday as pure blood flow.</p>
+    <p class="working"><b>How you'll know it's working:</b> He is riding 90 minutes comfortably by Sunday 6 September and has no residual quad soreness. If he is still sore on the Thursday, the marathon was run too fast and we adjust Week 6 down.</p>
+  </div>
+    <section class="week" id="wk4" data-week="4">
+      <div class="whead">
+        <div><h3>Week 4</h3><div class="wdates">Mon 24 – Sun 30 August</div></div>
+        <div class="wstats"><span>7.3 hrs</span><span>4 KEY</span></div>
+      </div>
+      <div class="wtheme">SYDNEY MARATHON — a light week, not a taper</div>
+      <div class="wnote"><b>Coach note:</b> He is not racing this. The week is light because there is no point being tired for a training run, not because we are peaking.</div>
+      <div class="cards">
+  <div class="card" data-day="MON" data-week="4">
+    <div class="cbar" style="background:#2f7fb5"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#2f7fb5">SWIM</span>
+          <span class="date">Mon 24 Aug</span>
+          <span class="badge opt">OPTIONAL</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w4-0"><span>Done</span></label>
+      </div>
+      <h4>Easy Swim</h4>
+      <div class="meta">35 min &middot; IM</div>
+      <div class="details"><b>300</b> easy, <b>4 x 300 @ 55%</b>, <b>6 x 50</b> kickboard, <b>200</b> easy. <i>~1,700m</i><br>Nothing hard.</div>
+      <textarea class="notes" data-sid="w4-0" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="MON" data-week="4">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Mon 24 Aug</span>
+          <span class="badge opt">OPTIONAL</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w4-1"><span>Done</span></label>
+      </div>
+      <h4>Gym — Light</h4>
+      <div class="meta">35 min &middot; Strength</div>
+      <div class="details"><b>Reduce leg volume by half.</b> Upper body as normal. If in doubt, skip it.</div>
+      <textarea class="notes" data-sid="w4-1" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="TUE" data-week="4">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Tue 25 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w4-2"><span>Done</span></label>
+      </div>
+      <h4>Bike Ticks Over</h4>
+      <div class="meta">45 min &middot; ½ IM</div>
+      <div class="details"><b>8 min</b> warm-up.<br><b>5 x 4 min @ 70%</b> with <b>2 min</b> easy = 30 min.<br><b>7 min</b> spin down.<br><br><b>Purpose:</b> keeps the bike moving without leaving a mark on Sunday's legs.</div>
+      <textarea class="notes" data-sid="w4-2" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="WED" data-week="4">
+    <div class="cbar" style="background:#4a8a4f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#4a8a4f">RUN</span>
+          <span class="date">Wed 26 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w4-3"><span>Done</span></label>
+      </div>
+      <h4>Shakeout + Strides</h4>
+      <div class="meta">35 min &middot; IM</div>
+      <div class="details"><b>35 min @ 60%</b> with <b>4 x 30 sec strides</b> in the last 10 minutes.<br><br><b>Purpose:</b> legs sharp, nothing spent.</div>
+      <textarea class="notes" data-sid="w4-3" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="4">
+    <div class="cbar" style="background:#5a8a8a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#5a8a8a">MOBILITY</span>
+          <span class="date">Thu 27 Aug</span>
+          <span class="badge opt">OPTIONAL</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w4-4"><span>Done</span></label>
+      </div>
+      <h4>Mobility + Barefoot Walk</h4>
+      <div class="meta">20 min &middot; —</div>
+      <div class="details"><b>20 min barefoot walk</b> on grass + the full mobility routine.<br>No running, no riding.</div>
+      <textarea class="notes" data-sid="w4-4" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="FRI" data-week="4">
+    <div class="cbar" style="background:#4a8a4f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#4a8a4f">RUN</span>
+          <span class="date">Fri 28 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w4-5"><span>Done</span></label>
+      </div>
+      <h4>Final Shakeout</h4>
+      <div class="meta">20 min &middot; IM</div>
+      <div class="details"><b>20 min very easy @ 50%</b> + <b>4 x 20 sec strides</b>.<br>Legs up for the rest of the day.</div>
+      <textarea class="notes" data-sid="w4-5" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="SAT" data-week="4">
+    <div class="cbar" style="background:#9a9a9a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#9a9a9a">ZIP</span>
+          <span class="date">Sat 29 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w4-6"><span>Done</span></label>
+      </div>
+      <h4>ZIP — Race Prep</h4>
+      <div class="meta">—</div>
+      <div class="details">Zero training. Off your feet as much as possible.<br>Lay the kit out. Eat normally, slightly more carbohydrate than usual. Nothing new.</div>
+    </div>
+  </div>
+  <div class="card" data-day="SUN" data-week="4">
+    <div class="cbar" style="background:#111111"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#111111">RACE</span>
+          <span class="date">Sun 30 Aug</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w4-7"><span>Done</span></label>
+      </div>
+      <h4>TCS SYDNEY MARATHON</h4>
+      <div class="meta">250 min &middot; Marathon</div>
+      <div class="details"><b>PACE CEILING: 5:50/km.</b><br><b>Never below 5:40/km.</b> Not once. Not on a downhill, not at 35km because you feel good, not in the last 2km.<br><br>Stay with your friend <b>start to finish</b> &mdash; that is the job and you have committed to it.<br><b>Gels every 40 min.</b> Water at every station. Walk the aid stations if you want to.<br><br>Sydney is a hillier course than Gold Coast. The descents will do more damage than the climbs &mdash; <b>run down them softly</b>, short strides, let the legs stay quiet.<br><br><b>Purpose:</b> an enjoyable day that costs the 70.3 four days instead of two weeks. Every minute faster than 5:40/km is a day of the build you don't get back.</div>
+      <textarea class="notes" data-sid="w4-7" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div></div>
+      <div class="noday">No sessions on that day this week.</div>
+    </section>
+    
+  <div class="review">
+    <h3>Month 1 Review &mdash; fill this in, then Save PDF and send it back</h3>
+    <p class="rvintro">This is the feedback loop. Fill it in at the end of the month, hit
+      <b>Save PDF &mdash; Month 1</b>, and send it through. I'll adjust the next block off what's
+      actually happened rather than what was written in July.</p>
+    <div class="hrsrow"><span>Hours actually trained each week:</span><label class="hrl">W1<input class="rv hrs" data-rid="m1w1h" placeholder="hrs"></label><label class="hrl">W2<input class="rv hrs" data-rid="m1w2h" placeholder="hrs"></label><label class="hrl">W3<input class="rv hrs" data-rid="m1w3h" placeholder="hrs"></label><label class="hrl">W4<input class="rv hrs" data-rid="m1w4h" placeholder="hrs"></label></div>
+    
+      <div class="rvrow"><label>Sessions completed vs missed — and why</label>
+        <textarea class="rv" data-rid="m1done" rows="2" placeholder="e.g. missed Thu bike wk3 — late shift. Everything else done."></textarea></div>
+      <div class="rvrow"><label>Benchmark numbers</label>
+        <textarea class="rv" data-rid="m1bench" rows="2" placeholder="Ergo test avg watts + HR · 400m swim TT · key session splits"></textarea></div>
+      <div class="rvrow"><label>Fatigue, sleep, resting HR</label>
+        <textarea class="rv" data-rid="m1fatigue" rows="2" placeholder="How the legs felt through the month. Any week you were flat?"></textarea></div>
+      <div class="rvrow"><label>Niggles — right hamstring, feet, anything new</label>
+        <textarea class="rv" data-rid="m1body" rows="2" placeholder="Numbness settling or not? Any hot-foot on the long rides?"></textarea></div>
+      <div class="rvrow"><label>What felt hard, what felt easy</label>
+        <textarea class="rv" data-rid="m1hard" rows="2" placeholder="Which sessions were a fight? Which were too comfortable?"></textarea></div>
+      <div class="rvrow"><label>Fuelling — what worked on the long rides</label>
+        <textarea class="rv" data-rid="m1fuel" rows="2" placeholder="g/hr achieved, any stomach issues, what he actually took"></textarea></div>
+      <div class="rvrow"><label>Questions / what you want changed next month</label>
+        <textarea class="rv" data-rid="m1ask" rows="3" placeholder="Anything you want me to adjust before the next block."></textarea></div>
+    <div class="rvrow"><label>Overall &mdash; is the target still right?</label>
+      <select class="rv" data-rid="m1verdict">
+        <option value="">— select —</option>
+        <option>Ahead of plan — push harder</option>
+        <option>On plan — no change</option>
+        <option>Behind — need to ease off</option>
+        <option>Struggling — need a rethink</option>
+      </select></div>
+  </div>
+  </div>
+  <div class="month" id="m2" data-month="2">
+    <div class="monthhead">
+      <div><h2>Month 2 — September</h2>
+        <div class="mdates">Mon 31 Aug – Sun 27 September &middot; Weeks 5&ndash;8</div>
+        <div class="mfocus">Absorb the marathon, then the real build. This month decides the race.</div></div>
+      <button class="pdfbtn" data-m="2">Save PDF &mdash; Month 2</button>
+    </div>
+    
+    <section class="week" id="wk5" data-week="5">
+      <div class="whead">
+        <div><h3>Week 5</h3><div class="wdates">Mon 31 Aug – Sun 6 September</div></div>
+        <div class="wstats"><span>4.3 hrs</span><span>3 KEY</span></div>
+      </div>
+      <div class="wtheme">Absorb — bike first, run last</div>
+      <div class="wnote"><b>Coach note:</b> No running until Saturday, and that one is optional. Cycling costs marathon legs almost nothing; running costs them everything.</div>
+      <div class="cards">
+  <div class="card" data-day="MON" data-week="5">
+    <div class="cbar" style="background:#5a8a8a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#5a8a8a">MOBILITY</span>
+          <span class="date">Mon 31 Aug</span>
+          <span class="badge opt">OPTIONAL</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w5-0"><span>Done</span></label>
+      </div>
+      <h4>Barefoot Grass Walk</h4>
+      <div class="meta">20 min &middot; —</div>
+      <div class="details"><b>20 min barefoot walk</b> on grass. Nothing else.<br>This matters more than it looks &mdash; it keeps the feet talking to the ground and helps the numbness settle.</div>
+      <textarea class="notes" data-sid="w5-0" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="TUE" data-week="5">
+    <div class="cbar" style="background:#5a8a8a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#5a8a8a">MOBILITY</span>
+          <span class="date">Tue 1 Sep</span>
+          <span class="badge opt">OPTIONAL</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w5-1"><span>Done</span></label>
+      </div>
+      <h4>Walk + Mobility</h4>
+      <div class="meta">20 min &middot; —</div>
+      <div class="details"><b>20 min easy walk</b> + full mobility routine, 15 min.<br>If you feel like doing more: don't.</div>
+      <textarea class="notes" data-sid="w5-1" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="WED" data-week="5">
+    <div class="cbar" style="background:#2f7fb5"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#2f7fb5">SWIM</span>
+          <span class="date">Wed 2 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w5-2"><span>Done</span></label>
+      </div>
+      <h4>Therapeutic Swim</h4>
+      <div class="meta">30 min &middot; Recovery</div>
+      <div class="details"><b>4 x 300 @ 50&ndash;55%</b>, 30 sec rest.<br><b>6 x 50</b> kickboard, easy.<br><b>200</b> easy.<br><i>~1,500m</i><br><br><b>Purpose:</b> no pace, no effort. Blood flow with zero impact &mdash; the single best session available to marathon legs.</div>
+      <textarea class="notes" data-sid="w5-2" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="5">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Thu 3 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w5-3"><span>Done</span></label>
+      </div>
+      <h4>Flush Ride</h4>
+      <div class="meta">40 min &middot; Recovery</div>
+      <div class="details"><b>10 min</b> easy spin.<br><b>20 min @ 60%</b> seated, <b>high cadence 90+</b>, light gear.<br><b>10 min</b> spin down.<br><br><b>Purpose:</b> the bike returns first because it costs you nothing. High cadence, low force &mdash; we are flushing, not loading.</div>
+      <textarea class="notes" data-sid="w5-3" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="5">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Thu 3 Sep</span>
+          <span class="badge opt">OPTIONAL</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w5-4"><span>Done</span></label>
+      </div>
+      <h4>Gym — Upper Only</h4>
+      <div class="meta">35 min &middot; Strength</div>
+      <div class="details"><b>Upper body only.</b> No legs at all this week.</div>
+      <textarea class="notes" data-sid="w5-4" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="FRI" data-week="5">
+    <div class="cbar" style="background:#9a9a9a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#9a9a9a">ZIP</span>
+          <span class="date">Fri 4 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w5-5"><span>Done</span></label>
+      </div>
+      <h4>ZIP — Zero Training</h4>
+      <div class="meta">—</div>
+      <div class="details">Zero exercise. Compulsory.</div>
+    </div>
+  </div>
+  <div class="card" data-day="SAT" data-week="5">
+    <div class="cbar" style="background:#4a8a4f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#4a8a4f">RUN</span>
+          <span class="date">Sat 5 Sep</span>
+          <span class="badge opt">OPTIONAL</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w5-6"><span>Done</span></label>
+      </div>
+      <h4>First Run Back</h4>
+      <div class="meta">25 min &middot; Recovery</div>
+      <div class="details"><b>25 min very easy @ 50%</b>, on grass if possible.<br><br><b>Only if the legs are genuinely fine.</b> Any lingering quad soreness &mdash; walk instead, and tell me. Soreness on day six means Sydney was run too fast and Week 6 needs adjusting.</div>
+      <textarea class="notes" data-sid="w5-6" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="SUN" data-week="5">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Sun 6 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w5-7"><span>Done</span></label>
+      </div>
+      <h4>Long Ride Returns</h4>
+      <div class="meta">90 min &middot; IM</div>
+      <div class="details"><b>90 min easy @ 60%</b> on the road. No efforts. Aero as comfortable.<br><br><b>Purpose:</b> the build restarts here. <b>PRIORITY ONE.</b></div>
+      <textarea class="notes" data-sid="w5-7" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div></div>
+      <div class="noday">No sessions on that day this week.</div>
+    </section>
+  <div class="pbox">
+    <div class="ptag">Phase 3 — Build &middot; Weeks 6&ndash;8 &middot; 7 Sep – 27 Sep</div>
+    <p><b>What this block is trying to achieve:</b> Make the bike cheap. This is the entire block.</p>
+    <p>Everything that matters happens here. Three rides a week, rising race-effort volume, run-offs after nearly every one. The Week 7 ergo retest is the honesty checkpoint. Transition practice starts, open water starts, and the heat block begins in Week 8.</p>
+    <p class="working"><b>How you'll know it's working:</b> Week 7 ergo retest is +8% or better on Week 1. The Week 8 three-hour race-rehearsal ride is followed by 40 minutes of running at 70% that does not fall apart.</p>
+  </div>
+    <section class="week" id="wk6" data-week="6">
+      <div class="whead">
+        <div><h3>Week 6</h3><div class="wdates">Mon 7 – Sun 13 September</div></div>
+        <div class="wstats"><span>8.9 hrs</span><span>8 KEY</span></div>
+      </div>
+      <div class="wtheme">BUILD 1 — the real work starts</div>
+      <div class="wnote"><b>Coach note:</b> Six weeks to go. From here the bike is the plan and everything else supports it.</div>
+      <div class="cards">
+  <div class="card" data-day="MON" data-week="6">
+    <div class="cbar" style="background:#2f7fb5"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#2f7fb5">SWIM</span>
+          <span class="date">Mon 7 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w6-0"><span>Done</span></label>
+      </div>
+      <h4>Technique + Sighting</h4>
+      <div class="meta">40 min &middot; Technique</div>
+      <div class="details"><b>300</b> easy.<br><b>8 x 50</b> drill &mdash; catch-up / fist / 6-1-6, 20 sec rest.<br><b>4 x 250 @ 65%</b> with polo-swim sighting every 25m, 30 sec rest.<br><b>8 x 50</b> kickboard.<br><b>200</b> easy.<br><i>~2,000m</i></div>
+      <textarea class="notes" data-sid="w6-0" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="MON" data-week="6">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Mon 7 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w6-1"><span>Done</span></label>
+      </div>
+      <h4>Gym — Session 1</h4>
+      <div class="meta">45 min &middot; Strength</div>
+      <div class="details">After the swim. Legs back to normal loading this week.</div>
+      <textarea class="notes" data-sid="w6-1" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="TUE" data-week="6">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Tue 8 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w6-2"><span>Done</span></label>
+      </div>
+      <h4>Race-Effort Volume</h4>
+      <div class="meta">70 min &middot; ½ IM</div>
+      <div class="details"><b>10 min</b> build.<br><b>5 x 8 min @ 72&ndash;75%</b> on the bars, <b>2 min</b> easy between = 50 min.<br><b>10 min</b> down.<br><b>Run off @ 10 min</b> easy.<br><br><b>Purpose:</b> 40 minutes of accumulated race effort. This number climbs every week from here.</div>
+      <textarea class="notes" data-sid="w6-2" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="WED" data-week="6">
+    <div class="cbar" style="background:#4a8a4f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#4a8a4f">RUN</span>
+          <span class="date">Wed 9 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w6-3"><span>Done</span></label>
+      </div>
+      <h4>Run Returns to Normal</h4>
+      <div class="meta">50 min &middot; IM</div>
+      <div class="details"><b>Pre-Run Strength Set x 3.</b><br><b>15 min @ 60%</b> / <b>30 min @ 70%</b> / <b>5 min @ 60%</b><br><br><b>Purpose:</b> marathon absorbed, running normal again. If the 70% block feels heavy, cut it to 20 min and tell me.</div>
+      <textarea class="notes" data-sid="w6-3" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="6">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Thu 10 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w6-4"><span>Done</span></label>
+      </div>
+      <h4>Over-Effort Blocks</h4>
+      <div class="meta">60 min &middot; OD</div>
+      <div class="details"><b>8 min</b> warm-up.<br><b>3 x [ 5 min @ 80% / 1 min @ 90% / 2 min easy ]</b> = 24 min.<br><b>15 min @ 70%</b> locked aero.<br><b>10 min</b> down.<br><br><b>Purpose:</b> the 90% minute raises the ceiling; the 70% block afterwards teaches you to settle back to race effort with fatigue already in the legs. Port Macquarie will do exactly this to you twice on Matthew Flinders Drive.</div>
+      <textarea class="notes" data-sid="w6-4" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="6">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Thu 10 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w6-5"><span>Done</span></label>
+      </div>
+      <h4>Gym — Session 2</h4>
+      <div class="meta">45 min &middot; Strength</div>
+      <div class="details">After the bike.</div>
+      <textarea class="notes" data-sid="w6-5" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="FRI" data-week="6">
+    <div class="cbar" style="background:#9a9a9a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#9a9a9a">ZIP</span>
+          <span class="date">Fri 11 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w6-6"><span>Done</span></label>
+      </div>
+      <h4>ZIP — Zero Training</h4>
+      <div class="meta">—</div>
+      <div class="details">Zero exercise. Compulsory.</div>
+    </div>
+  </div>
+  <div class="card" data-day="SAT" data-week="6">
+    <div class="cbar" style="background:#8a6a3a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#8a6a3a">TRANSITION</span>
+          <span class="date">Sat 12 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w6-7"><span>Done</span></label>
+      </div>
+      <h4>Transition Practice</h4>
+      <div class="meta">25 min &middot; —</div>
+      <div class="details">Set the driveway up as T1 and T2.<br><b>6 x T1:</b> wetsuit on, jog in, wetsuit off over the timing chip, helmet <b>on and buckled before you touch the bike</b>, bike out. Time each one.<br><b>6 x T2:</b> bike in, rack, helmet off, shoes on, go. Time each one.<br><br><b>Purpose:</b> you lost <b>16 minutes 23 seconds</b> in transition at Taup&#333;. The podium did it in five. This is the cheapest ten minutes in the sport and it costs you one Saturday afternoon. <b>Targets: T1 4:30, T2 2:30.</b></div>
+      <textarea class="notes" data-sid="w6-7" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="SAT" data-week="6">
+    <div class="cbar" style="background:#2f7fb5"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#2f7fb5">SWIM</span>
+          <span class="date">Sat 12 Sep</span>
+          <span class="badge opt">OPTIONAL</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w6-8"><span>Done</span></label>
+      </div>
+      <h4>Optional Second Swim</h4>
+      <div class="meta">30 min &middot; IM</div>
+      <div class="details"><b>30 min</b> easy continuous, pool or ocean.</div>
+      <textarea class="notes" data-sid="w6-8" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="SUN" data-week="6">
+    <div class="cbar" style="background:#8a5aa8"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#8a5aa8">BRICK</span>
+          <span class="date">Sun 13 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w6-9"><span>Done</span></label>
+      </div>
+      <h4>Long Ride + Run Off</h4>
+      <div class="meta">170 min &middot; ½ IM</div>
+      <div class="details"><b>2:30 @ 60&ndash;70%</b> &mdash; last 60 min at a steady 70%, aero.<br>Straight into <b>20 min run off @ 70%</b>.<br>Fuel the ride properly: <b>60&ndash;70g carb per hour</b> from now on. Practise it.<br><br><b>Purpose:</b> building the run-off duration. <b>PRIORITY ONE.</b></div>
+      <textarea class="notes" data-sid="w6-9" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div></div>
+      <div class="noday">No sessions on that day this week.</div>
+    </section>
+    <section class="week" id="wk7" data-week="7">
+      <div class="whead">
+        <div><h3>Week 7</h3><div class="wdates">Mon 14 – Sun 20 September</div></div>
+        <div class="wstats"><span>9.2 hrs</span><span>8 KEY</span></div>
+      </div>
+      <div class="wtheme">BUILD 1 — mid-block honesty checkpoint</div>
+      <div class="wnote"><b>Coach note:</b> Tuesday's retest is the most important number in the plan after the Week 9 simulation. Be rested for it.</div>
+      <div class="cards">
+  <div class="card" data-day="MON" data-week="7">
+    <div class="cbar" style="background:#2f7fb5"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#2f7fb5">SWIM</span>
+          <span class="date">Mon 14 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w7-0"><span>Done</span></label>
+      </div>
+      <h4>Technique + Sighting</h4>
+      <div class="meta">40 min &middot; Technique</div>
+      <div class="details"><b>300</b> easy.<br><b>8 x 50</b> drill, 20 sec rest.<br><b>3 x 400 @ 65%</b> with sighting every 25m, 40 sec rest.<br><b>6 x 50</b> kickboard.<br><b>200</b> easy.<br><i>~2,000m</i></div>
+      <textarea class="notes" data-sid="w7-0" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="MON" data-week="7">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Mon 14 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w7-1"><span>Done</span></label>
+      </div>
+      <h4>Gym — Session 1</h4>
+      <div class="meta">45 min &middot; Strength</div>
+      <div class="details">After the swim.</div>
+      <textarea class="notes" data-sid="w7-1" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="TUE" data-week="7">
+    <div class="cbar" style="background:#a8871f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#a8871f">TEST</span>
+          <span class="date">Tue 15 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w7-2"><span>Done</span></label>
+      </div>
+      <h4>Ergo RETEST — Mid-Block</h4>
+      <div class="meta">50 min &middot; Benchmark</div>
+      <div class="details"><b>Identical protocol to Week 1.</b><br><b>15 min</b> easy build.<br><b>20 min TIME TRIAL</b>.<br><b>10 min</b> down.<br><b>Record average power and HR. Text them.</b><br><br><b>What we want: +8% or better on Week 1.</b><br>+8% or more &mdash; 5:30 is live, we hold the plan.<br>+4% to +8% &mdash; on track for 5:35&ndash;5:40. Plan unchanged.<br><b>Under +4% &mdash; we revise the target, honestly and immediately.</b> No hiding from it.</div>
+      <textarea class="notes" data-sid="w7-2" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="WED" data-week="7">
+    <div class="cbar" style="background:#4a8a4f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#4a8a4f">RUN</span>
+          <span class="date">Wed 16 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w7-3"><span>Done</span></label>
+      </div>
+      <h4>Hill Strength</h4>
+      <div class="meta">55 min &middot; IM</div>
+      <div class="details"><b>Pre-Run Strength Set x 3.</b><br><b>10 min</b> warm-up @ 50%.<br><b>40 min hill repeats @ 60%</b> &mdash; same hill as Week 3.<br><b>5 min</b> easy home.</div>
+      <textarea class="notes" data-sid="w7-3" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="7">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Thu 17 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w7-4"><span>Done</span></label>
+      </div>
+      <h4>Long Race-Effort Holds</h4>
+      <div class="meta">65 min &middot; ½ IM</div>
+      <div class="details"><b>10 min</b> build.<br><b>2 x 20 min @ 72%</b> locked aero, <b>5 min</b> easy between = 45 min.<br><b>10 min</b> down.<br><br><b>Purpose:</b> two twenty-minute blocks with no position change. Boring on purpose. This is what 90km actually feels like.</div>
+      <textarea class="notes" data-sid="w7-4" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="7">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Thu 17 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w7-5"><span>Done</span></label>
+      </div>
+      <h4>Gym — Session 2</h4>
+      <div class="meta">45 min &middot; Strength</div>
+      <div class="details">After the bike.</div>
+      <textarea class="notes" data-sid="w7-5" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="FRI" data-week="7">
+    <div class="cbar" style="background:#9a9a9a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#9a9a9a">ZIP</span>
+          <span class="date">Fri 18 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w7-6"><span>Done</span></label>
+      </div>
+      <h4>ZIP — Zero Training</h4>
+      <div class="meta">—</div>
+      <div class="details">Zero exercise. Compulsory.</div>
+    </div>
+  </div>
+  <div class="card" data-day="SAT" data-week="7">
+    <div class="cbar" style="background:#1f6f8a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#1f6f8a">OPEN WATER</span>
+          <span class="date">Sat 19 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w7-7"><span>Done</span></label>
+      </div>
+      <h4>Open Water — Race Rehearsal Swim</h4>
+      <div class="meta">40 min &middot; ½ IM</div>
+      <div class="details"><b>Wetsuit on, race kit underneath.</b> Manly to Shelly and back, continuous.<br>Sight every <b>6&ndash;8 strokes</b>. Practise <b>starting hard for 200m then settling</b> &mdash; that is what race day does to you.<br>Run up the sand at the end, wetsuit to the waist by the time you reach the top.<br><br><b>Purpose:</b> a weak open-water swimmer adds 3&ndash;8% through poor navigation. On a 42-minute swim that is 2&ndash;4 minutes &mdash; more than any amount of speed work would give you.</div>
+      <textarea class="notes" data-sid="w7-7" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="SUN" data-week="7">
+    <div class="cbar" style="background:#8a5aa8"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#8a5aa8">BRICK</span>
+          <span class="date">Sun 20 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w7-8"><span>Done</span></label>
+      </div>
+      <h4>Three Hours + 30 Off</h4>
+      <div class="meta">210 min &middot; ½ IM</div>
+      <div class="details"><b>3:00 ride:</b> 30 min @ 60%, then <b>2 hours @ 70% race effort</b>, then 30 min easy.<br>Straight into <b>30 min run off @ 70%</b>.<br>Full race nutrition: <b>70&ndash;90g carb/hr</b> on the bike, one gel on the run.<br><br><b>Purpose:</b> first genuine three-hour ride. The 30 minutes of running afterwards is where the race is won. <b>PRIORITY ONE.</b></div>
+      <textarea class="notes" data-sid="w7-8" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div></div>
+      <div class="noday">No sessions on that day this week.</div>
+    </section>
+    <section class="week" id="wk8" data-week="8">
+      <div class="whead">
+        <div><h3>Week 8</h3><div class="wdates">Mon 21 – Sun 27 September</div></div>
+        <div class="wstats"><span>10.5 hrs</span><span>9 KEY</span></div>
+      </div>
+      <div class="wtheme">BUILD 2 — heat block begins</div>
+      <div class="wnote"><b>Coach note:</b> Sauna becomes KEY from this week. Everything before now was optional recovery use; from here it is race preparation.</div>
+      <div class="cards">
+  <div class="card" data-day="MON" data-week="8">
+    <div class="cbar" style="background:#2f7fb5"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#2f7fb5">SWIM</span>
+          <span class="date">Mon 21 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w8-0"><span>Done</span></label>
+      </div>
+      <h4>Technique + Sighting</h4>
+      <div class="meta">40 min &middot; Technique</div>
+      <div class="details"><b>300</b> easy.<br><b>8 x 50</b> drill.<br><b>2 x 600 @ 65%</b> continuous with sighting every 25m, 60 sec rest.<br><b>4 x 50</b> kickboard.<br><b>200</b> easy.<br><i>~2,000m</i><br><br><b>Purpose:</b> longer continuous swims now &mdash; you need to hold form for 42 minutes, not 4.</div>
+      <textarea class="notes" data-sid="w8-0" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="MON" data-week="8">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Mon 21 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w8-1"><span>Done</span></label>
+      </div>
+      <h4>Gym — Session 1</h4>
+      <div class="meta">45 min &middot; Strength</div>
+      <div class="details">After the swim.</div>
+      <textarea class="notes" data-sid="w8-1" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="MON" data-week="8">
+    <div class="cbar" style="background:#b03a3a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#b03a3a">SAUNA</span>
+          <span class="date">Mon 21 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w8-2"><span>Done</span></label>
+      </div>
+      <h4>Sauna — Heat Block 1</h4>
+      <div class="meta">20 min &middot; Heat</div>
+      <div class="details"><b>20 minutes, dry sauna, 80&ndash;90&deg;C.</b><br><b>Immediately after the gym</b> &mdash; not on a rest day, not before training. The adaptation needs an already-elevated core temperature.<br>Water only during. Rehydrate hard afterwards with electrolytes.<br><br><b>Purpose:</b> plasma volume expansion. Build from 20 to 30 min over the next three weeks.</div>
+      <textarea class="notes" data-sid="w8-2" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="TUE" data-week="8">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Tue 22 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w8-3"><span>Done</span></label>
+      </div>
+      <h4>Big Race-Effort Session</h4>
+      <div class="meta">75 min &middot; ½ IM</div>
+      <div class="details"><b>10 min</b> build.<br><b>3 x 15 min @ 73&ndash;75%</b> locked aero, <b>4 min</b> easy between = 53 min.<br><b>12 min</b> down.<br><br><b>Purpose:</b> 45 minutes of accumulated race effort. Highest of the block so far.</div>
+      <textarea class="notes" data-sid="w8-3" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="WED" data-week="8">
+    <div class="cbar" style="background:#4a8a4f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#4a8a4f">RUN</span>
+          <span class="date">Wed 23 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w8-4"><span>Done</span></label>
+      </div>
+      <h4>1km Repeats — The Only Fast Running</h4>
+      <div class="meta">65 min &middot; OD</div>
+      <div class="details"><b>Pre-Run Strength Set x 3.</b><br><b>15 min</b> warm-up @ 60%.<br><b>8 x 1km @ 80%</b> with <b>15 sec stop rest</b>. Reps 1&ndash;4 within ~5 sec of each other; reps 5&ndash;8 the same or quicker.<br><b>Easy home.</b><br><b>Log every split.</b><br><br><b>Purpose:</b> the only genuinely fast running in the entire block. It reminds the legs what 4:50/km feels like so race pace feels like a jog. One session, once. We are not building a runner &mdash; you already are one.</div>
+      <textarea class="notes" data-sid="w8-4" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="8">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Thu 24 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w8-5"><span>Done</span></label>
+      </div>
+      <h4>Over-Under Race Effort</h4>
+      <div class="meta">65 min &middot; ½ IM</div>
+      <div class="details"><b>10 min</b> build.<br><b>4 x [ 8 min @ 72% / 2 min @ 85% ]</b> = 40 min, no rest between blocks.<br><b>15 min</b> down.<br><b>Run off @ 15 min</b> @ 70%.<br><br><b>Purpose:</b> simulates the climbs. You cannot hold even effort at Port Macquarie &mdash; the course won't let you.</div>
+      <textarea class="notes" data-sid="w8-5" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="8">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Thu 24 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w8-6"><span>Done</span></label>
+      </div>
+      <h4>Gym — Session 2</h4>
+      <div class="meta">45 min &middot; Strength</div>
+      <div class="details">After the bike.</div>
+      <textarea class="notes" data-sid="w8-6" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="8">
+    <div class="cbar" style="background:#b03a3a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#b03a3a">SAUNA</span>
+          <span class="date">Thu 24 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w8-7"><span>Done</span></label>
+      </div>
+      <h4>Sauna — Heat Block 2</h4>
+      <div class="meta">20 min &middot; Heat</div>
+      <div class="details"><b>20 minutes</b> straight after the gym. Same protocol.</div>
+      <textarea class="notes" data-sid="w8-7" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="FRI" data-week="8">
+    <div class="cbar" style="background:#9a9a9a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#9a9a9a">ZIP</span>
+          <span class="date">Fri 25 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w8-8"><span>Done</span></label>
+      </div>
+      <h4>ZIP — Zero Training</h4>
+      <div class="meta">—</div>
+      <div class="details">Zero exercise. Compulsory.</div>
+    </div>
+  </div>
+  <div class="card" data-day="SAT" data-week="8">
+    <div class="cbar" style="background:#2f7fb5"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#2f7fb5">SWIM</span>
+          <span class="date">Sat 26 Sep</span>
+          <span class="badge opt">OPTIONAL</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w8-9"><span>Done</span></label>
+      </div>
+      <h4>Easy Swim</h4>
+      <div class="meta">35 min &middot; IM</div>
+      <div class="details"><b>35 min</b> continuous easy, pool or ocean. Sighting practice throughout.</div>
+      <textarea class="notes" data-sid="w8-9" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="SUN" data-week="8">
+    <div class="cbar" style="background:#8a5aa8"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#8a5aa8">BRICK</span>
+          <span class="date">Sun 27 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w8-10"><span>Done</span></label>
+      </div>
+      <h4>Race Rehearsal — 3hr + 40 Off</h4>
+      <div class="meta">220 min &middot; ½ IM</div>
+      <div class="details"><b>The closest thing to race day you will do before race day.</b><br><b>3:00 ride:</b> 30 min @ 60%, <b>2 hours locked at 70% race effort</b>, 30 min easy spin down.<br>Straight into <b>40 min run off @ 70%</b>.<br><br><b>Fuel it exactly as race day:</b> Maurten 320 in one bottle, GoFar in the other, <b>70&ndash;90g carb/hr</b>, gel at 45 min / 1:30 / 2:15. Gel at 20 min of the run.<br>Race kit. Race shoes. Nothing new.<br><br><b>Purpose:</b> tests the fuelling plan, the aero position over three hours, and whether the run holds at 40 minutes. <b>PRIORITY ONE &mdash; if only one session happens this week, it is this one.</b></div>
+      <textarea class="notes" data-sid="w8-10" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div></div>
+      <div class="noday">No sessions on that day this week.</div>
+    </section>
+    
+  <div class="review">
+    <h3>Month 2 Review &mdash; fill this in, then Save PDF and send it back</h3>
+    <p class="rvintro">This is the feedback loop. Fill it in at the end of the month, hit
+      <b>Save PDF &mdash; Month 2</b>, and send it through. I'll adjust the next block off what's
+      actually happened rather than what was written in July.</p>
+    <div class="hrsrow"><span>Hours actually trained each week:</span><label class="hrl">W5<input class="rv hrs" data-rid="m2w5h" placeholder="hrs"></label><label class="hrl">W6<input class="rv hrs" data-rid="m2w6h" placeholder="hrs"></label><label class="hrl">W7<input class="rv hrs" data-rid="m2w7h" placeholder="hrs"></label><label class="hrl">W8<input class="rv hrs" data-rid="m2w8h" placeholder="hrs"></label></div>
+    
+      <div class="rvrow"><label>Sessions completed vs missed — and why</label>
+        <textarea class="rv" data-rid="m2done" rows="2" placeholder="e.g. missed Thu bike wk3 — late shift. Everything else done."></textarea></div>
+      <div class="rvrow"><label>Benchmark numbers</label>
+        <textarea class="rv" data-rid="m2bench" rows="2" placeholder="Ergo test avg watts + HR · 400m swim TT · key session splits"></textarea></div>
+      <div class="rvrow"><label>Fatigue, sleep, resting HR</label>
+        <textarea class="rv" data-rid="m2fatigue" rows="2" placeholder="How the legs felt through the month. Any week you were flat?"></textarea></div>
+      <div class="rvrow"><label>Niggles — right hamstring, feet, anything new</label>
+        <textarea class="rv" data-rid="m2body" rows="2" placeholder="Numbness settling or not? Any hot-foot on the long rides?"></textarea></div>
+      <div class="rvrow"><label>What felt hard, what felt easy</label>
+        <textarea class="rv" data-rid="m2hard" rows="2" placeholder="Which sessions were a fight? Which were too comfortable?"></textarea></div>
+      <div class="rvrow"><label>Fuelling — what worked on the long rides</label>
+        <textarea class="rv" data-rid="m2fuel" rows="2" placeholder="g/hr achieved, any stomach issues, what he actually took"></textarea></div>
+      <div class="rvrow"><label>Questions / what you want changed next month</label>
+        <textarea class="rv" data-rid="m2ask" rows="3" placeholder="Anything you want me to adjust before the next block."></textarea></div>
+    <div class="rvrow"><label>Overall &mdash; is the target still right?</label>
+      <select class="rv" data-rid="m2verdict">
+        <option value="">— select —</option>
+        <option>Ahead of plan — push harder</option>
+        <option>On plan — no change</option>
+        <option>Behind — need to ease off</option>
+        <option>Struggling — need a rethink</option>
+      </select></div>
+  </div>
+  </div>
+  <div class="month" id="m3" data-month="3">
+    <div class="monthhead">
+      <div><h2>Month 3 — October</h2>
+        <div class="mdates">Mon 28 Sep – Sun 18 October &middot; Weeks 9&ndash;11</div>
+        <div class="mfocus">Simulate, sharpen, taper, race.</div></div>
+      <button class="pdfbtn" data-m="3">Save PDF &mdash; Month 3</button>
+    </div>
+    
+  <div class="pbox">
+    <div class="ptag">Phase 4 — Peak & Sharpen &middot; Weeks 9&ndash;10 &middot; 28 Sep – 11 Oct</div>
+    <p><b>What this block is trying to achieve:</b> Confirm the target with a real dress rehearsal, then take the fatigue off.</p>
+    <p>Week 9 contains the session that decides the race plan: 60km at race effort followed by 8km of running. Week 10 keeps every intensity but cuts the volume roughly 35%, finishes the heat block, and locks in transitions.</p>
+    <p class="working"><b>How you'll know it's working:</b> Week 9 simulation: 60km inside 2:00 at controlled effort, then 8km at 5:10/km that feels like a tempo run rather than a fight. If that lands, 5:30 is live.</p>
+  </div>
+    <section class="week" id="wk9" data-week="9">
+      <div class="whead">
+        <div><h3>Week 9</h3><div class="wdates">Mon 28 Sep – Sun 4 October</div></div>
+        <div class="wstats"><span>9.8 hrs</span><span>10 KEY</span></div>
+      </div>
+      <div class="wtheme">PEAK — the simulation that decides the race plan</div>
+      <div class="wnote"><b>Coach note:</b> Sunday's session is the benchmark that matters. Everything else this week is arranged around arriving at it fresh enough to execute.</div>
+      <div class="cards">
+  <div class="card" data-day="MON" data-week="9">
+    <div class="cbar" style="background:#2f7fb5"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#2f7fb5">SWIM</span>
+          <span class="date">Mon 28 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w9-0"><span>Done</span></label>
+      </div>
+      <h4>Technique + Sighting</h4>
+      <div class="meta">40 min &middot; Technique</div>
+      <div class="details"><b>300</b> easy.<br><b>6 x 50</b> drill.<br><b>1 x 1,200 continuous @ 65%</b> with sighting every 25m &mdash; this is your race swim, rehearsed.<br><b>200</b> easy.<br><i>~2,000m</i></div>
+      <textarea class="notes" data-sid="w9-0" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="MON" data-week="9">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Mon 28 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w9-1"><span>Done</span></label>
+      </div>
+      <h4>Gym — Session 1</h4>
+      <div class="meta">45 min &middot; Strength</div>
+      <div class="details">After the swim.</div>
+      <textarea class="notes" data-sid="w9-1" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="MON" data-week="9">
+    <div class="cbar" style="background:#b03a3a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#b03a3a">SAUNA</span>
+          <span class="date">Mon 28 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w9-2"><span>Done</span></label>
+      </div>
+      <h4>Sauna — Heat Block 3</h4>
+      <div class="meta">25 min &middot; Heat</div>
+      <div class="details"><b>25 minutes.</b> Building from last week.</div>
+      <textarea class="notes" data-sid="w9-2" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="TUE" data-week="9">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Tue 29 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w9-3"><span>Done</span></label>
+      </div>
+      <h4>Peak Race-Effort Session</h4>
+      <div class="meta">75 min &middot; ½ IM</div>
+      <div class="details"><b>10 min</b> build.<br><b>2 x 25 min @ 73%</b> locked aero, <b>5 min</b> easy between = 55 min.<br><b>10 min</b> down.<br><br><b>Purpose:</b> 50 minutes of accumulated race effort &mdash; peak of the block.</div>
+      <textarea class="notes" data-sid="w9-3" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="WED" data-week="9">
+    <div class="cbar" style="background:#4a8a4f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#4a8a4f">RUN</span>
+          <span class="date">Wed 30 Sep</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w9-4"><span>Done</span></label>
+      </div>
+      <h4>Controlled Endurance</h4>
+      <div class="meta">55 min &middot; IM</div>
+      <div class="details"><b>55 min:</b> 15 @ 60% / 35 @ 70% / 5 @ 60%.<br>Final 10 minutes of the 70% block: <b>tall posture, quiet feet, no fade</b>.<br><br><b>Purpose:</b> nothing fast this close to Sunday's simulation.</div>
+      <textarea class="notes" data-sid="w9-4" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="9">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Thu 1 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w9-5"><span>Done</span></label>
+      </div>
+      <h4>Easy Spin + Openers</h4>
+      <div class="meta">55 min &middot; IM</div>
+      <div class="details"><b>15 min</b> easy @ 55%.<br><b>5 x 90 sec @ 80%</b> with 2 min easy.<br><b>15 min</b> easy down.<br><br><b>Purpose:</b> keeps the legs sharp without denting Sunday.</div>
+      <textarea class="notes" data-sid="w9-5" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="9">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Thu 1 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w9-6"><span>Done</span></label>
+      </div>
+      <h4>Gym — Session 2 (reduced legs)</h4>
+      <div class="meta">40 min &middot; Strength</div>
+      <div class="details"><b>Cut leg volume by half.</b> Upper body as normal.</div>
+      <textarea class="notes" data-sid="w9-6" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="9">
+    <div class="cbar" style="background:#b03a3a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#b03a3a">SAUNA</span>
+          <span class="date">Thu 1 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w9-7"><span>Done</span></label>
+      </div>
+      <h4>Sauna — Heat Block 4</h4>
+      <div class="meta">25 min &middot; Heat</div>
+      <div class="details"><b>25 minutes</b> after the gym.</div>
+      <textarea class="notes" data-sid="w9-7" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="FRI" data-week="9">
+    <div class="cbar" style="background:#9a9a9a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#9a9a9a">ZIP</span>
+          <span class="date">Fri 2 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w9-8"><span>Done</span></label>
+      </div>
+      <h4>ZIP — Zero Training</h4>
+      <div class="meta">—</div>
+      <div class="details">Zero exercise. Compulsory.</div>
+    </div>
+  </div>
+  <div class="card" data-day="SAT" data-week="9">
+    <div class="cbar" style="background:#1f6f8a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#1f6f8a">OPEN WATER</span>
+          <span class="date">Sat 3 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w9-9"><span>Done</span></label>
+      </div>
+      <h4>Open Water — Full Dress Rehearsal</h4>
+      <div class="meta">40 min &middot; ½ IM</div>
+      <div class="details"><b>Full race kit under the wetsuit.</b> Manly to Shelly and back, continuous, timed.<br><b>Record the time and distance.</b> Hard 200m start, settle, sight every 6&ndash;8 strokes, strong exit.<br><br><b>Purpose:</b> the last open-water session that can still change anything. Anything that feels wrong in the wetsuit gets fixed this week, not race week.</div>
+      <textarea class="notes" data-sid="w9-9" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="SUN" data-week="9">
+    <div class="cbar" style="background:#a8871f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#a8871f">TEST</span>
+          <span class="date">Sun 4 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w9-10"><span>Done</span></label>
+      </div>
+      <h4>RACE SIMULATION — The Benchmark</h4>
+      <div class="meta">185 min &middot; Race Sim</div>
+      <div class="details"><b>This session decides whether 5:30 is real.</b><br><br><b>20 min</b> easy build.<br><b>60 km at &frac12; IM race effort (70&ndash;73%)</b> &mdash; <b>target: under 2:00</b>. Choose a rolling route, not flat, not brutal. Aero throughout.<br>Straight into <b>8 km run &mdash; target 5:10/km</b>, controlled, <b>not raced</b>.<br><br>Full race kit, full race nutrition, bottles and gels exactly as they will be on the day. Practise the transition.<br><br><b>What it tells us:</b><br>60km under 2:00 <b>and</b> 8km at 5:10/km feeling like a tempo run &mdash; <b>5:30 is live.</b><br>60km at 2:00&ndash;2:05 and the run at 5:20/km &mdash; <b>we are racing 5:38&ndash;5:45.</b><br>Anything slower &mdash; we race conservatively and take the finish.<br><br><b>PRIORITY ONE. Do not miss this. Move work, move anything.</b></div>
+      <textarea class="notes" data-sid="w9-10" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div></div>
+      <div class="noday">No sessions on that day this week.</div>
+    </section>
+    <section class="week" id="wk10" data-week="10">
+      <div class="whead">
+        <div><h3>Week 10</h3><div class="wdates">Mon 5 – Sun 11 October</div></div>
+        <div class="wstats"><span>7.8 hrs</span><span>8 KEY</span></div>
+      </div>
+      <div class="wtheme">SHARPEN — volume down 35%, intensity stays</div>
+      <div class="wnote"><b>Coach note:</b> The work is done. Nothing you do this week makes you fitter; plenty of things you could do would make you slower.</div>
+      <div class="cards">
+  <div class="card" data-day="MON" data-week="10">
+    <div class="cbar" style="background:#2f7fb5"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#2f7fb5">SWIM</span>
+          <span class="date">Mon 5 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w10-0"><span>Done</span></label>
+      </div>
+      <h4>Sharp Swim</h4>
+      <div class="meta">35 min &middot; Technique</div>
+      <div class="details"><b>300</b> easy.<br><b>6 x 50</b> drill.<br><b>6 x 100 @ 75%</b>, 20 sec rest &mdash; slightly quicker than race pace.<br><b>400</b> easy with sighting.<br><i>~1,600m</i></div>
+      <textarea class="notes" data-sid="w10-0" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="MON" data-week="10">
+    <div class="cbar" style="background:#6b6b6b"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#6b6b6b">GYM</span>
+          <span class="date">Mon 5 Oct</span>
+          <span class="badge opt">OPTIONAL</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w10-1"><span>Done</span></label>
+      </div>
+      <h4>Gym — Reduced</h4>
+      <div class="meta">35 min &middot; Strength</div>
+      <div class="details"><b>Legs cut to a third. Upper body light.</b> If in any doubt, skip it entirely.</div>
+      <textarea class="notes" data-sid="w10-1" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="MON" data-week="10">
+    <div class="cbar" style="background:#b03a3a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#b03a3a">SAUNA</span>
+          <span class="date">Mon 5 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w10-2"><span>Done</span></label>
+      </div>
+      <h4>Sauna — Heat Block 5</h4>
+      <div class="meta">30 min &middot; Heat</div>
+      <div class="details"><b>30 minutes.</b> Peak heat exposure.</div>
+      <textarea class="notes" data-sid="w10-2" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="TUE" data-week="10">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Tue 6 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w10-3"><span>Done</span></label>
+      </div>
+      <h4>Race Effort, Reduced Volume</h4>
+      <div class="meta">60 min &middot; ½ IM</div>
+      <div class="details"><b>10 min</b> build.<br><b>3 x 10 min @ 73%</b> locked aero, <b>3 min</b> easy = 39 min.<br><b>10 min</b> down.<br><br><b>Purpose:</b> same intensity as peak week, two-thirds of the volume. This is what a taper actually is.</div>
+      <textarea class="notes" data-sid="w10-3" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="WED" data-week="10">
+    <div class="cbar" style="background:#4a8a4f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#4a8a4f">RUN</span>
+          <span class="date">Wed 7 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w10-4"><span>Done</span></label>
+      </div>
+      <h4>Race-Pace Feel</h4>
+      <div class="meta">45 min &middot; IM</div>
+      <div class="details"><b>15 min @ 60%</b><br><b>6 x 3 min @ race pace (5:10/km)</b> with 1 min easy<br><b>10 min @ 60%</b><br><br><b>Purpose:</b> rehearse the exact pace you'll run at Port Macquarie so your legs recognise it in the first kilometre.</div>
+      <textarea class="notes" data-sid="w10-4" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="10">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Thu 8 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w10-5"><span>Done</span></label>
+      </div>
+      <h4>Short Sharp</h4>
+      <div class="meta">50 min &middot; ½ IM</div>
+      <div class="details"><b>10 min</b> build.<br><b>6 x 4 min @ 75%</b> with 2 min easy = 36 min.<br><b>Run off @ 10 min</b> at race pace.<br></div>
+      <textarea class="notes" data-sid="w10-5" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="10">
+    <div class="cbar" style="background:#b03a3a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#b03a3a">SAUNA</span>
+          <span class="date">Thu 8 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w10-6"><span>Done</span></label>
+      </div>
+      <h4>Sauna — Heat Block 6</h4>
+      <div class="meta">30 min &middot; Heat</div>
+      <div class="details"><b>30 minutes.</b></div>
+      <textarea class="notes" data-sid="w10-6" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="FRI" data-week="10">
+    <div class="cbar" style="background:#9a9a9a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#9a9a9a">ZIP</span>
+          <span class="date">Fri 9 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w10-7"><span>Done</span></label>
+      </div>
+      <h4>ZIP — Zero Training</h4>
+      <div class="meta">—</div>
+      <div class="details">Zero exercise. Compulsory.</div>
+    </div>
+  </div>
+  <div class="card" data-day="SAT" data-week="10">
+    <div class="cbar" style="background:#8a6a3a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#8a6a3a">TRANSITION</span>
+          <span class="date">Sat 10 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w10-8"><span>Done</span></label>
+      </div>
+      <h4>Final Open Water + Transition Drill</h4>
+      <div class="meta">45 min &middot; —</div>
+      <div class="details"><b>25 min</b> ocean swim in the wetsuit, easy, sighting only.<br>Then <b>20 min transition practice</b> &mdash; 5 x T1, 5 x T2, timed, in full race kit.<br><br><b>Purpose:</b> last rehearsal. By now T1 should be under 4:30 and T2 under 2:30 in the driveway. Add a minute each for race-day chaos and you're at the target.</div>
+      <textarea class="notes" data-sid="w10-8" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="SUN" data-week="10">
+    <div class="cbar" style="background:#8a5aa8"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#8a5aa8">BRICK</span>
+          <span class="date">Sun 11 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w10-9"><span>Done</span></label>
+      </div>
+      <h4>Last Long Day</h4>
+      <div class="meta">140 min &middot; ½ IM</div>
+      <div class="details"><b>2:00 ride @ 65&ndash;70%</b>, aero, comfortable.<br><b>20 min run off @ race pace (5:10/km)</b>.<br>Race nutrition, race kit, one last full rehearsal.<br><br><b>Purpose:</b> the last session with any real duration. It should feel easy. If it doesn't, we back Week 11 off further. <b>PRIORITY ONE.</b></div>
+      <textarea class="notes" data-sid="w10-9" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div></div>
+      <div class="noday">No sessions on that day this week.</div>
+    </section>
+  <div class="pbox">
+    <div class="ptag">Phase 5 — Race Week &middot; Weeks 11&ndash;11 &middot; 12 Oct – 18 Oct</div>
+    <p><b>What this block is trying to achieve:</b> Arrive fresh, arrive early, execute the plan already written.</p>
+    <p>Short, sharp, frequent. Nothing new. Travel Friday, drive the course Saturday morning, off the feet Saturday afternoon.</p>
+    <p class="working"><b>How you'll know it's working:</b> He is bored and slightly twitchy by Friday. That is the correct feeling.</p>
+  </div>
+    <section class="week" id="wk11" data-week="11">
+      <div class="whead">
+        <div><h3>Week 11</h3><div class="wdates">Mon 12 – Sun 18 October</div></div>
+        <div class="wstats"><span>8.9 hrs</span><span>6 KEY</span></div>
+      </div>
+      <div class="wtheme">RACE WEEK — IRONMAN 70.3 PORT MACQUARIE</div>
+      <div class="wnote"><b>Coach note:</b> Short, sharp, frequent. Nothing new. You should feel bored and slightly twitchy by Friday — that is exactly right.</div>
+      <div class="cards">
+  <div class="card" data-day="MON" data-week="11">
+    <div class="cbar" style="background:#2f7fb5"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#2f7fb5">SWIM</span>
+          <span class="date">Mon 12 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w11-0"><span>Done</span></label>
+      </div>
+      <h4>Easy Technique Swim</h4>
+      <div class="meta">30 min &middot; Technique</div>
+      <div class="details"><b>300</b> easy, <b>8 x 50</b> drill, <b>4 x 100 @ 70%</b>, <b>200</b> easy. <i>~1,200m</i><br>Feel, not fitness.</div>
+      <textarea class="notes" data-sid="w11-0" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="MON" data-week="11">
+    <div class="cbar" style="background:#b03a3a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#b03a3a">SAUNA</span>
+          <span class="date">Mon 12 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w11-1"><span>Done</span></label>
+      </div>
+      <h4>Sauna — Final</h4>
+      <div class="meta">20 min &middot; Heat</div>
+      <div class="details"><b>20 minutes.</b> <b>Last sauna of the block.</b> The adaptation is banked; from here it is just fatigue.</div>
+      <textarea class="notes" data-sid="w11-1" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="TUE" data-week="11">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Tue 13 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w11-2"><span>Done</span></label>
+      </div>
+      <h4>Openers</h4>
+      <div class="meta">45 min &middot; ½ IM</div>
+      <div class="details"><b>10 min</b> build.<br><b>4 x 3 min @ race effort (70%)</b> with 3 min easy.<br><b>10 min</b> down.<br><b>Run off @ 10 min</b> easy.</div>
+      <textarea class="notes" data-sid="w11-2" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="WED" data-week="11">
+    <div class="cbar" style="background:#4a8a4f"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#4a8a4f">RUN</span>
+          <span class="date">Wed 14 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w11-3"><span>Done</span></label>
+      </div>
+      <h4>Shakeout + Strides</h4>
+      <div class="meta">30 min &middot; IM</div>
+      <div class="details"><b>30 min @ 55%</b> + <b>4 x 30 sec strides</b>.<br>Last real run before the race.</div>
+      <textarea class="notes" data-sid="w11-3" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="THU" data-week="11">
+    <div class="cbar" style="background:#2f7fb5"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#2f7fb5">SWIM</span>
+          <span class="date">Thu 15 Oct</span>
+          <span class="badge opt">OPTIONAL</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w11-4"><span>Done</span></label>
+      </div>
+      <h4>Loosener + Pack</h4>
+      <div class="meta">20 min &middot; Recovery</div>
+      <div class="details"><b>20 min</b> very easy swim.<br>Then <b>pack</b>. Full checklist. Legs up in the evening.<br>Start increasing carbohydrate today &mdash; nothing new, just more of what you already eat.</div>
+      <textarea class="notes" data-sid="w11-4" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="FRI" data-week="11">
+    <div class="cbar" style="background:#9a9a9a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#9a9a9a">ZIP</span>
+          <span class="date">Fri 16 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w11-5"><span>Done</span></label>
+      </div>
+      <h4>TRAVEL TO PORT MACQUARIE</h4>
+      <div class="meta">20 min &middot; —</div>
+      <div class="details"><b>Drive up.</b> Break the drive with a <b>20 min easy walk</b> halfway &mdash; four hours in a car the day before a course recon is not free.<br>Athlete check-in. Eat normally. Early night.<br><br><i>Two nights up there. This is worth more than any session this week.</i></div>
+    </div>
+  </div>
+  <div class="card" data-day="SAT" data-week="11">
+    <div class="cbar" style="background:#c2622a"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#c2622a">BIKE</span>
+          <span class="date">Sat 17 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w11-6"><span>Done</span></label>
+      </div>
+      <h4>Course Recon + Bike Check</h4>
+      <div class="meta">30 min &middot; IM</div>
+      <div class="details"><b>Early morning: drive the bike course.</b> Both laps if you can. Note where <b>Matthew Flinders Drive</b> starts and how long it lasts &mdash; it hits up to 18%, twice, and it is the single place this race can be lost.<br>Then <b>20 min easy spin</b> to check the bike, <b>10 min easy jog</b>.<br>Rack the bike. Set up transition. Walk the swim exit and both transition entries.<br><b>Off your feet from 2pm.</b><br>Dinner early, simple, nothing new.</div>
+      <textarea class="notes" data-sid="w11-6" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div>
+  <div class="card" data-day="SUN" data-week="11">
+    <div class="cbar" style="background:#111111"></div>
+    <div class="cbody">
+      <div class="chead">
+        <div><span class="disc" style="color:#111111">RACE</span>
+          <span class="date">Sun 18 Oct</span>
+          <span class="badge key">KEY</span></div>
+        <label class="tickwrap"><input type="checkbox" class="tick" data-sid="w11-7"><span>Done</span></label>
+      </div>
+      <h4>IRONMAN 70.3 PORT MACQUARIE</h4>
+      <div class="meta">340 min &middot; ½ IM</div>
+      <div class="details"><b>See the Race Day Execution Plan below.</b><br><br>Wake three hours before your wave. Breakfast: 100&ndash;120g carbohydrate.<br><br><b>Swim 42:00 &mdash; T1 4:30 &mdash; Bike 3:02 &mdash; T2 2:30 &mdash; Run 1:50</b><br><br>Text me when you're done. Tell me how it felt, not what the clock said.</div>
+      <textarea class="notes" data-sid="w11-7" rows="2"
+        placeholder="Notes — feel, fuel, HR, pace, splits"></textarea>
+    </div>
+  </div></div>
+      <div class="noday">No sessions on that day this week.</div>
+    </section>
+    
+  <div class="review">
+    <h3>Month 3 Review &mdash; fill this in, then Save PDF and send it back</h3>
+    <p class="rvintro">This is the feedback loop. Fill it in at the end of the month, hit
+      <b>Save PDF &mdash; Month 3</b>, and send it through. I'll adjust the next block off what's
+      actually happened rather than what was written in July.</p>
+    <div class="hrsrow"><span>Hours actually trained each week:</span><label class="hrl">W9<input class="rv hrs" data-rid="m3w9h" placeholder="hrs"></label><label class="hrl">W10<input class="rv hrs" data-rid="m3w10h" placeholder="hrs"></label><label class="hrl">W11<input class="rv hrs" data-rid="m3w11h" placeholder="hrs"></label></div>
+    
+      <div class="rvrow"><label>Sessions completed vs missed — and why</label>
+        <textarea class="rv" data-rid="m3done" rows="2" placeholder="e.g. missed Thu bike wk3 — late shift. Everything else done."></textarea></div>
+      <div class="rvrow"><label>Benchmark numbers</label>
+        <textarea class="rv" data-rid="m3bench" rows="2" placeholder="Ergo test avg watts + HR · 400m swim TT · key session splits"></textarea></div>
+      <div class="rvrow"><label>Fatigue, sleep, resting HR</label>
+        <textarea class="rv" data-rid="m3fatigue" rows="2" placeholder="How the legs felt through the month. Any week you were flat?"></textarea></div>
+      <div class="rvrow"><label>Niggles — right hamstring, feet, anything new</label>
+        <textarea class="rv" data-rid="m3body" rows="2" placeholder="Numbness settling or not? Any hot-foot on the long rides?"></textarea></div>
+      <div class="rvrow"><label>What felt hard, what felt easy</label>
+        <textarea class="rv" data-rid="m3hard" rows="2" placeholder="Which sessions were a fight? Which were too comfortable?"></textarea></div>
+      <div class="rvrow"><label>Fuelling — what worked on the long rides</label>
+        <textarea class="rv" data-rid="m3fuel" rows="2" placeholder="g/hr achieved, any stomach issues, what he actually took"></textarea></div>
+      <div class="rvrow"><label>Questions / what you want changed next month</label>
+        <textarea class="rv" data-rid="m3ask" rows="3" placeholder="Anything you want me to adjust before the next block."></textarea></div>
+    <div class="rvrow"><label>Overall &mdash; is the target still right?</label>
+      <select class="rv" data-rid="m3verdict">
+        <option value="">— select —</option>
+        <option>Ahead of plan — push harder</option>
+        <option>On plan — no change</option>
+        <option>Behind — need to ease off</option>
+        <option>Struggling — need a rethink</option>
+      </select></div>
+  </div>
+  </div>
+
+<footer>
+<p><b>ZF26 v.3</b> &middot; Balance Health Programs &middot; Prepared 28 July 2026<br>
+Ticks, session notes and month reviews auto-save in this browser.<br>
+<b>Each month has its own Save PDF button</b> &mdash; fill in the review at the bottom of the month, export it, and send it back so the next block gets adjusted off real data.<br>
+Import <b>ZF26_v3_Port_Macquarie_Training.ics</b> into your calendar &mdash; every session is a separate event with the full prescription in the notes, so it can be dragged when work moves.</p>
+</footer>
+</div>
+
+<div class="tracker">
+  <div><b id="cnt">0</b> / 90</div>
+  <div class="bar"><i id="barfill"></i></div>
+  <div id="pct">0%</div>
+  <button id="save">Save</button>
+  <button id="printall">Save PDF — Whole Plan</button>
+  <button id="reset">Reset</button>
+  <span class="saved" id="savedmsg"></span>
+</div>
+
+<script>
+(function(){
+  var KEY='zf26_v3_port_macquarie_tracker';
+  var total=90;
+  var WEEKMONTH={"1": 1, "2": 1, "3": 1, "4": 1, "5": 2, "6": 2, "7": 2, "8": 2, "9": 3, "10": 3, "11": 3};
+  var st;
+  try{ st=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ st={}; }
+  st.t=st.t||{}; st.n=st.n||{}; st.r=st.r||{};
+  function persist(){ try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){} }
+  var tmr;
+  function flash(){
+    var m=document.getElementById('savedmsg'); m.textContent='Saved';
+    clearTimeout(tmr); tmr=setTimeout(function(){m.textContent='';},1600);
+  }
+  function ui(){
+    var c=0;
+    document.querySelectorAll('.tick').forEach(function(x){ if(x.checked) c++; });
+    document.getElementById('cnt').textContent=c;
+    var p=total?Math.round(c/total*100):0;
+    document.getElementById('pct').textContent=p+'%';
+    document.getElementById('barfill').style.width=p+'%';
+  }
+  document.querySelectorAll('.tick').forEach(function(x){
+    var id=x.dataset.sid;
+    if(st.t[id]){ x.checked=true; x.closest('.card').classList.add('done'); }
+    x.addEventListener('change',function(){
+      st.t[id]=x.checked; x.closest('.card').classList.toggle('done',x.checked);
+      persist(); ui(); flash();
+    });
+  });
+  document.querySelectorAll('.notes').forEach(function(x){
+    var id=x.dataset.sid;
+    if(st.n[id]) x.value=st.n[id];
+    x.addEventListener('input',function(){ st.n[id]=x.value; persist(); });
+    x.addEventListener('blur',flash);
+  });
+  document.querySelectorAll('.rv').forEach(function(x){
+    var id=x.dataset.rid;
+    if(st.r[id]!==undefined) x.value=st.r[id];
+    x.addEventListener('input',function(){ st.r[id]=x.value; persist(); });
+    x.addEventListener('change',function(){ st.r[id]=x.value; persist(); flash(); });
+    x.addEventListener('blur',flash);
+  });
+
+  var selM=document.getElementById('selMonth'),
+      selW=document.getElementById('selWeek'),
+      selD=document.getElementById('selDay');
+
+  function render(){
+    var m=selM.value, w=selW.value, d=selD.value;
+    document.querySelectorAll('.month').forEach(function(x){
+      x.classList.toggle('on', x.dataset.month===m);
+    });
+    document.querySelectorAll('.week').forEach(function(sec){
+      var inMonth = WEEKMONTH[sec.dataset.week]==+m;
+      var show = inMonth && (w==='all' || sec.dataset.week===w);
+      sec.classList.toggle('hide', !show);
+      if(show){
+        var vis=0;
+        sec.querySelectorAll('.card').forEach(function(c){
+          var ok = (d==='all' || c.dataset.day===d);
+          c.classList.toggle('hide', !ok);
+          if(ok) vis++;
+        });
+        sec.classList.toggle('empty', vis===0);
+      }
+    });
+    // phase boxes follow their week
+    document.querySelectorAll('.pbox').forEach(function(pb){
+      var nx=pb.nextElementSibling;
+      pb.style.display = (nx && nx.classList.contains('week') && !nx.classList.contains('hide')) ? '' : 'none';
+    });
+  }
+  function syncWeeks(){
+    var m=selM.value, keep=false;
+    Array.prototype.forEach.call(selW.options,function(o){
+      if(o.value==='all') return;
+      var show = o.dataset.month===m;
+      o.hidden=!show; o.disabled=!show;
+      if(show && o.value===selW.value) keep=true;
+    });
+    if(!keep) selW.value='all';
+  }
+  selM.addEventListener('change',function(){ syncWeeks(); render(); });
+  selW.addEventListener('change',render);
+  selD.addEventListener('change',render);
+
+  document.getElementById('btnToday').addEventListener('click',function(){
+    var t=new Date(), best=null, bd=1e15;
+    document.querySelectorAll('.card').forEach(function(c){
+      var el=c.querySelector('.date'); if(!el) return;
+    });
+    // week ranges are fixed; find week containing today, else nearest
+    var starts={1:'2026-08-03',2:'2026-08-10',3:'2026-08-17',4:'2026-08-24',5:'2026-08-31',
+      6:'2026-09-07',7:'2026-09-14',8:'2026-09-21',9:'2026-09-28',10:'2026-10-05',11:'2026-10-12'};
+    for(var k in starts){
+      var s=new Date(starts[k]+'T00:00:00'), diff=Math.abs(t-s);
+      if(diff<bd){ bd=diff; best=k; }
+    }
+    selM.value=String(WEEKMONTH[best]); syncWeeks();
+    selW.value=String(best); selD.value='all'; render();
+    var sec=document.getElementById('wk'+best);
+    if(sec) window.scrollTo({top:sec.offsetTop-90,behavior:'smooth'});
+  });
+
+  function printScoped(scope){
+    var wOld=selW.value, dOld=selD.value;
+    selW.value='all'; selD.value='all'; render();
+    document.body.removeAttribute('data-print');
+    if(scope) document.body.setAttribute('data-print',scope);
+    document.querySelectorAll('details.ref').forEach(function(x){x.dataset.was=x.open?'1':'';x.open=true;});
+    window.print();
+    setTimeout(function(){
+      document.body.removeAttribute('data-print');
+      document.querySelectorAll('details.ref').forEach(function(x){x.open=x.dataset.was==='1';});
+      selW.value=wOld; selD.value=dOld; render();
+    },400);
+  }
+  document.querySelectorAll('.pdfbtn').forEach(function(b){
+    b.addEventListener('click',function(){ printScoped(b.dataset.m); });
+  });
+  document.getElementById('printall').addEventListener('click',function(){ printScoped(null); });
+  document.getElementById('save').addEventListener('click',function(){persist();flash();});
+  document.getElementById('reset').addEventListener('click',function(){
+    if(!confirm('Clear all ticks, notes and month reviews?'))return;
+    localStorage.removeItem(KEY); location.reload();
+  });
+
+  syncWeeks(); render(); ui();
+})();
+</script>
+</body></html>
